@@ -1,58 +1,62 @@
 .footer {
-    padding: 14px 12px;
-    border-top: 1px solid var(--border);
+    padding: 16px;
+    border-top: 1px solid var(--line-soft);
 }
 
 .userCard {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 9px 10px;
-    border-radius: 9px;
+    gap: 12px;
     cursor: pointer;
-    transition: background 0.15s;
-}
-
-.userCard:hover {
-    background: var(--surface2);
 }
 
 .avatar {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    background: linear-gradient(135deg, var(--green), var(--gold));
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 12px;
-    font-weight: 700;
-    color: #fff;
+    border: 1px solid var(--line2);
+    background: var(--surf-flat);
+    font-size: 11px;
+    letter-spacing: .06em;
+    color: var(--ink2);
 }
 
 .info {
     flex: 1;
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
 }
 
 .name {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text);
+    font-size: 12px;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
     font-size: 10px;
-    font-family: var(--font-mono);
-    color: var(--gold2);
-    background: rgba(201,153,58,0.14);
-    padding: 1px 7px;
-    border-radius: 10px;
-    margin-top: 2px;
-    display: inline-block;
+    color: var(--dim2);
+    letter-spacing: .08em;
+}
+
+.dot {
+    width: 5px;
+    height: 5px;
+    background: var(--accent);
+    box-shadow: 0 0 8px 1px var(--acc-glow);
+    animation: vmspulse 2.4s infinite;
 }
 
 .moreIcon {
-    color: var(--muted);
+    color: var(--faint);
 }

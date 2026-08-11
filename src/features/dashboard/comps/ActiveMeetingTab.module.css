@@ -1,16 +1,16 @@
 .wrapper {
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
+    gap: 18px;
 }
 
 .state {
-    color: var(--muted2);
+    color: var(--faint);
     font-size: var(--font-sm);
 }
 
 .stateError {
-    color: var(--red);
+    color: var(--accent-text);
     font-size: var(--font-sm);
 }
 
@@ -20,7 +20,7 @@
     align-items: center;
     gap: var(--space-2);
     padding: var(--space-10);
-    color: var(--muted2);
+    color: var(--faint);
     font-size: var(--font-sm);
 }
 
@@ -29,32 +29,35 @@
 }
 
 .meetingCard {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: var(--space-4);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
+    gap: 20px;
+    padding: 22px 24px;
+    border: 1px solid var(--line);
+    background: var(--surf-accent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
 }
 
 .meetingInfo {
     display: flex;
     flex-direction: column;
-    gap: var(--space-1);
+    gap: 8px;
 }
 
 .meetingLabel {
-    font-size: var(--font-xs);
-    color: var(--muted2);
+    font-size: 9px;
+    color: var(--dim2);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: .24em;
 }
 
 .meetingTitle {
-    font-size: var(--font-md);
-    font-weight: 600;
-    color: var(--text);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
 }
 
 .meetingMeta {
@@ -65,19 +68,67 @@
 
 .roundCount {
     font-size: var(--font-xs);
-    color: var(--muted2);
+    color: var(--faint);
+}
+
+.pollSection {
+    border: 1px solid var(--line);
+    background: var(--surf);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 18px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.pollHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+}
+
+.pollTitle {
+    font-size: 13px;
+    color: var(--ink);
+    margin-right: 10px;
+}
+
+.pollStatus {
+    font-size: 10px;
+    letter-spacing: .1em;
+    padding: 3px 9px;
+    border: 1px solid var(--line2);
+    color: var(--dim);
+}
+
+.statusVoting {
+    color: var(--hover-ink);
+    border-color: var(--accent);
+    background: var(--accent-solid);
+}
+
+.statusPending {
+    color: var(--accent-text);
+    border-color: var(--acc-line);
+    background: var(--acc-a);
+}
+
+.roundControls {
+    display: flex;
+    gap: var(--space-2);
 }
 
 .btnAdd {
-    padding: var(--space-2) var(--space-4);
-    background: color-mix(in srgb, var(--accent) 15%, transparent);
-    color: var(--accent);
-    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
-    border-radius: var(--radius-sm);
+    padding: 9px 16px;
+    background: var(--acc-a);
+    color: var(--accent-text);
+    border: 1px solid var(--acc-line);
     font-size: var(--font-sm);
-    font-weight: 500;
     cursor: pointer;
-    transition: opacity 0.15s;
+    transition: background .15s ease, color .15s ease;
 }
 
 .btnAdd:disabled {
@@ -86,16 +137,22 @@
 }
 
 .btnAdd:hover:not(:disabled) {
-    opacity: 0.85;
+    background: var(--accent-solid);
+    color: var(--hover-ink);
+}
+
+.btnPrimary {
+    background: var(--accent-solid);
+    color: var(--hover-ink);
+    border-color: var(--accent);
 }
 
 .emptyRounds {
     padding: var(--space-6);
     text-align: center;
-    color: var(--muted2);
+    color: var(--faint);
     font-size: var(--font-sm);
-    border: 1px dashed var(--border2);
-    border-radius: var(--radius-md);
+    border: 1px dashed var(--line-strong);
 }
 
 .rounds {

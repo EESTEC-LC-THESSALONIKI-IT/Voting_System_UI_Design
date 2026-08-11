@@ -34,10 +34,10 @@ export default function LoginPage() {
 
     return (
         <div className={styles.container}>
-            <div className={styles.card}>
+            <div className={`${styles.card} cornerMarks`}>
                 <div className={styles.header}>
                     <div className={styles.logo}>
-                        <img />
+                        <img src={eesteclogo} alt="EESTEC logo" className={styles.logoImage} />
                     </div>
                     <h1 className={styles.title}>EESTEC</h1>
                     <p className={styles.subtitle}>Sign in to your account</p>

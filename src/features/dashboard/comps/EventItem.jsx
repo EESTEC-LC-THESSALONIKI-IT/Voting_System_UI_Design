@@ -1,19 +1,6 @@
 import Icon from '../../../components/ui/Icon'
 import styles from './EventItem.module.css'
 
-const typeStyles = {
-    ADVANCED_SKILLS_WORKSHOP: styles.typeWorkshop,
-    CONGRESS: styles.typeCongress,
-    EXCHANGE: styles.typeExchange,
-    HOBOM: styles.typeHobom,
-    IMW: styles.typeImw,
-    LRM: styles.typeLrm,
-    OPERATIONAL: styles.typeOperational,
-    SUBOM: styles.typeSubom,
-    WIBOM: styles.typeWibom,
-    WORKSHOP: styles.typeWorkshop,
-}
-
 const typeLabels = {
     ADVANCED_SKILLS_WORKSHOP: 'Advanced Workshop',
     CONGRESS: 'Congress',
@@ -55,8 +42,8 @@ export default function EventItem({ event }) {
                     </span>
                 </div>
             </div>
-            <span className={`${styles.tag} ${typeStyles[event.type]}`}>
-                {typeLabels[event.type]}
+            <span className={styles.tag}>
+                {typeLabels[event.type] ?? event.type}
             </span>
         </div>
     )

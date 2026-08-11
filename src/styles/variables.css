@@ -1,67 +1,97 @@
 :root {
-    /* Colors */
-    --bg: #242c25;
-    --surface: #1d291f;
-    --surface2: #233a27;
-    --surface3: #2d492f;
-    --border: rgba(134, 179, 102, 0.12);
-    --border2: rgba(120, 159, 92, 0.22);
-    --green: #40684c;
-    --green2:    #6BAE78;
-    --green3: #95bf8f;
-    --gold:      #C9993A;
-    --gold2:     #E8B84B;
-    --gold3:     #F5D78E;
-    --red:       #C0544A;
-    --blue:      #4A7FA5;
-    --text:      #E8EDE6;
-    --muted:     #6B7D6A;
-    --muted2:    #98A896;
+    /* Base surface */
+    --bg: #08090a;
+
+    /* Text scale */
+    --ink: #f2f3f3;
+    --ink2: #dcdedf;
+    --dim: #b9bcbf;
+    --dim2: #8d9094;
+    --faint: #6f7377;
+    --faint2: #54585c;
+    --hover-ink: #fff;
+
+    /* Hairline borders */
+    --line: rgba(255, 255, 255, .09);
+    --line2: rgba(255, 255, 255, .12);
+    --line-soft: rgba(255, 255, 255, .06);
+    --line-strong: rgba(255, 255, 255, .24);
+
+    /* Glass surfaces */
+    --surf: linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .012));
+    --surf-side: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .008));
+    --surf-hero: linear-gradient(135deg, rgba(255, 59, 48, .10), rgba(255, 255, 255, .028) 40%, rgba(255, 255, 255, .01));
+    --surf-accent: linear-gradient(90deg, rgba(255, 59, 48, .10), rgba(255, 255, 255, .015));
+    --surf-navactive: linear-gradient(90deg, rgba(255, 59, 48, .16), rgba(255, 59, 48, .02));
+    --surf-flat: rgba(255, 255, 255, .035);
+    --surf-hover: rgba(255, 255, 255, .045);
+    --input: rgba(0, 0, 0, .35);
+    --inset: rgba(0, 0, 0, .30);
+    --top-bg: rgba(10, 11, 12, .55);
+    --track: rgba(255, 255, 255, .07);
+
+    /* Background effects */
+    --grid-line: rgba(255, 255, 255, .028);
+    --shadow-col: #000;
+    --glowfield:
+        radial-gradient(700px 420px at 8% -6%, rgba(255, 59, 48, .20), transparent 70%),
+        radial-gradient(900px 600px at 92% 8%, rgba(255, 59, 48, .10), transparent 72%),
+        radial-gradient(700px 500px at 60% 110%, rgba(120, 10, 8, .28), transparent 70%);
+
+    /* Accent (red) */
+    --accent: #ff3b30;
+    --accent2: #ff5b52;
+    --accent-text: #ff8078;
+    --accent-solid: #e0241b;
+    --acc-a: rgba(255, 59, 48, .10);
+    --acc-b: rgba(255, 59, 48, .14);
+    --acc-c: rgba(255, 59, 48, .22);
+    --acc-line: rgba(255, 59, 48, .35);
+    --acc-line-strong: rgba(255, 59, 48, .48);
+    --acc-glow: rgba(255, 59, 48, .8);
+
+    /* Secondary semantic accents (status badges etc.) — neutral scale, no green/gold/blue in this theme */
+    --blue: #6fa3c9;
 
     /* Layout */
-    --sidebar-w: 252px;
-    --topbar-h:  58px;
+    --sidebar-w: 274px;
+    --topbar-h: 58px;
 
     /* Typography */
-    --font-sans:     'DM Sans', sans-serif;
-    --font-serif:    'Playfair Display', serif;
-    --font-mono:     'DM Mono', monospace;
+    --font-sans: 'JetBrains Mono', ui-monospace, monospace;
+    --font-serif: 'JetBrains Mono', ui-monospace, monospace;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
     /* Spacing scale */
-    --space-xs:  4px;
-    --space-sm:  8px;
-    --space-md:  14px;
-    --space-lg:  22px;
-    --space-xl:  28px;
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 14px;
+    --space-lg: 22px;
+    --space-xl: 28px;
 
-    /* Border radius */
-    --radius-sm: 8px;
-    --radius-md: 12px;
-    --radius-lg: 16px;
-    --radius-xl: 20px;
+    /* Border radius — this theme is square/blueprint, no rounding */
+    --radius-sm: 0px;
+    --radius-md: 0px;
+    --radius-lg: 0px;
+    --radius-xl: 0px;
+    --radius: 0px;
 
     /* Numeric spacing scale */
-    --space-1:  4px;
-    --space-2:  8px;
-    --space-3:  12px;
-    --space-4:  16px;
-    --space-5:  20px;
-    --space-6:  24px;
-    --space-8:  32px;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
     --space-10: 40px;
 
     /* Font sizes */
-    --font-xs:  11px;
-    --font-sm:  13px;
-    --font-md:  15px;
-    --font-lg:  18px;
-    --font-xl:  24px;
-
-    /* Single radius token (used in generated files) */
-    --radius: var(--radius-md);
-
-    /* Accent (used in generated files) */
-    --accent: var(--green2);
+    --font-xs: 11px;
+    --font-sm: 13px;
+    --font-md: 15px;
+    --font-lg: 18px;
+    --font-xl: 24px;
 }
 
 * {
@@ -72,6 +102,6 @@
 body, html {
     width: 100%;
     height: 100%;
-    background-color: var(--bg); /* Uses your variable from variables.css */
-    overflow-x: hidden; /* Prevents weird horizontal shifting */
+    background-color: var(--bg);
+    overflow-x: hidden;
 }

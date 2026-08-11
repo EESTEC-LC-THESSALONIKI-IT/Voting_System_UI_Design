@@ -4,7 +4,7 @@ import logoImg from '../../assets/eestec.logo.png'
 export default function Sidebarlogo() {
     return (
         <div className={styles.logo}>
-            <div className={styles.crest}>
+            <div className={`${styles.crest} cornerMarks`}>
                 <img
                     src={logoImg}
                     alt="Logo"

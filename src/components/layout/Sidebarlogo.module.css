@@ -1,50 +1,40 @@
 .logo {
-    padding: 22px 20px;
-    border-bottom: 1px solid var(--border);
+    padding: 22px 20px 18px;
+    border-bottom: 1px solid var(--line-soft);
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
 }
 
 .crest {
-    width: 38px;
-    height: 38px;
-    flex-shrink: 0;
-    background: linear-gradient(145deg, var(--green), var(--surface3));
-    border: 1px solid var(--border2);
-    border-radius: 10px;
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
+    border: 1px solid var(--acc-line-strong);
+    background: var(--acc-a);
 }
 
 .name {
-    font-family: var(--font-serif);
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 700;
-    color: var(--text);
+    letter-spacing: .1em;
+    color: var(--ink);
     line-height: 1.2;
 }
 
 .sub {
-    font-size: 10.5px;
-    color: var(--muted);
-    font-family: var(--font-mono);
-    letter-spacing: 0.05em;
-    margin-top: 2px;
-}
-
-.crest {
-    width: 70px;  /* Match your existing design size */
-    height: 70px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden; /* Ensures the photo doesn't bleed out */
+    font-size: 10px;
+    color: var(--accent2);
+    letter-spacing: .16em;
+    margin-top: 4px;
 }
 
 .logoImage {
     width: 100%;
     height: 100%;
-    object-fit: contain; /* Keeps the aspect ratio of the photo perfect */
+    object-fit: contain;
 }

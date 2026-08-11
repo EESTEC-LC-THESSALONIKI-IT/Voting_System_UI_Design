@@ -46,7 +46,7 @@ export default function ReportsPage() {
             </div>
 
             {showForm && (
-                <div className={styles.formCard}>
+                <div className={`${styles.formCard} cornerMarks`}>
                     <form onSubmit={handleSubmit} className={styles.form}>
                         <div className={styles.row}>
                             <div className={styles.field}>
@@ -115,7 +115,7 @@ export default function ReportsPage() {
                     <p className={styles.state}>No reports yet.</p>
                 )}
                 {messages?.filter(m => isVisible(m.id)).map(m => (
-                    <div key={m.id} className={styles.card}>
+                    <div key={m.id} className={`${styles.card} cornerMarks`}>
                         <div className={styles.cardTop}>
                             <div className={styles.cardMeta}>
                                 <span className={styles.badge}>

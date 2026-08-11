@@ -9,7 +9,7 @@ function MemberCard({ m, isPrivileged }) {
     const { data: fullUser } = useUserById(expanded ? m.userId : null)
 
     return (
-        <div className={styles.card}>
+        <div className={`${styles.card} cornerMarks`}>
             <div className={styles.cardHeader}>
                 <div className={styles.avatar}>
                     {m.firstName?.charAt(0).toUpperCase()}
@@ -169,7 +169,7 @@ export default function MembersPage() {
             </div>
 
             {activeCommittee !== 'All' && (
-                <div className={styles.mandateCard}>
+                <div className={`${styles.mandateCard} cornerMarks`}>
                     <span className={styles.mandateLabel}>Mandate</span>
                     <p className={styles.mandateText}>
                         {committees?.find(c => c.committeeName === activeCommittee)?.mandate}

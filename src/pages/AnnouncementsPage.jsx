@@ -45,7 +45,7 @@ export default function AnnouncementsPage() {
             </div>
 
             {showForm && (
-                <div className={styles.formCard}>
+                <div className={`${styles.formCard} cornerMarks`}>
                     <form onSubmit={handleSubmit} className={styles.form}>
                         <div className={styles.row}>
                             <div className={styles.field}>
@@ -94,7 +94,7 @@ export default function AnnouncementsPage() {
                     <p className={styles.state}>No announcements yet.</p>
                 )}
                 {announcements?.filter(a => isVisible(a.Id)).map(a => (
-                    <div key={a.Id} className={styles.card}>
+                    <div key={a.Id} className={`${styles.card} cornerMarks`}>
                         <div className={styles.cardTop}>
                             <span className={`${styles.badge} ${styles[PRIORITY_STYLES[a.priority]?.className]}`}>
                                 {PRIORITY_STYLES[a.priority]?.label}

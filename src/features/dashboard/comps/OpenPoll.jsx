@@ -9,7 +9,7 @@ export default function OpenPoll({ poll }) {
         <div className={styles.poll}>
             <div className={styles.header}>
                 <p className={styles.question}>{poll.question}</p>
-                <span className={styles.statusOpen}>● Open</span>
+                <span className={styles.statusOpen}>OPEN</span>
             </div>
             <div className={styles.meta}>
         <span className={styles.metaItem}>

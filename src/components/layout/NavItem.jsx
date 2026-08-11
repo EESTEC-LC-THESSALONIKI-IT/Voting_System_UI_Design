@@ -17,18 +17,16 @@ export default function NavItem({ item, active, onSelect }) {
     const isActive = active === item.id
 
     return (
-        <div
+        <button
+            type="button"
             onClick={() => onSelect(item.id)}
             className={`${styles.item} ${isActive ? styles.active : ''}`}
         >
+            {isActive && <span className={styles.activeBg} />}
             {isActive && <span className={styles.indicator} />}
             <Icon name={iconMap[item.icon]} className={styles.icon} />
-            {item.label}
-            {item.chip && (
-                <span className={`${styles.chip} ${item.chipColor === 'green' ? styles.chipGreen : ''}`}>
-          {item.chip}
-        </span>
-            )}
-        </div>
+            <span className={styles.label}>{item.label}</span>
+            {item.chip && <span className={styles.chip}>{item.chip}</span>}
+        </button>
     )
 }

@@ -22,9 +22,9 @@ function formatTime(isoString) {
 }
 
 const PRIORITY_COLOR = {
-    HIGH:   '#C0544A',
-    MEDIUM: '#E8B84B',
-    LOW:    '#A8D5A2',
+    HIGH:   '#ff5b52',
+    MEDIUM: '#ff8078',
+    LOW:    '#8d9094',
 }
 
 // ─── Events ─────────────────────────────────────────────────────────────────
@@ -178,13 +178,13 @@ export async function fetchAttendanceSessions() {
                     : summary.totalEligible
                         ? Math.round((summary.checkedIn / summary.totalEligible) * 100)
                         : null
-                const color = pct == null ? '#C9993A'
-                    : pct >= 80 ? '#6BAE78'
-                    : pct >= 60 ? '#E8B84B'
-                    : '#C0544A'
+                const color = pct == null ? '#6f7377'
+                    : pct >= 80 ? '#ff5b52'
+                    : pct >= 60 ? '#ff8078'
+                    : '#6f7377'
                 return { label: meeting.title ?? `Meeting #${meeting.id}`, pct, color }
             } catch {
-                return { label: meeting.title ?? `Meeting #${meeting.id}`, pct: null, color: '#C9993A' }
+                return { label: meeting.title ?? `Meeting #${meeting.id}`, pct: null, color: '#6f7377' }
             }
         })
     )

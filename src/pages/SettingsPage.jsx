@@ -53,7 +53,7 @@ export default function SettingsPage() {
 
 function Section({ title, subtitle, children }) {
     return (
-        <section className={styles.section}>
+        <section className={`${styles.section} cornerMarks`}>
             <div className={styles.secHeader}>
                 <div className={styles.secTitle}>{title}</div>
                 {subtitle && <div className={styles.secSub}>{subtitle}</div>}

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap');
 @import './variables.css';
 
 /* Reset */
@@ -11,8 +11,8 @@
 html, body {
     height: 100%;
     background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-sans),serif;
+    color: var(--ink);
+    font-family: var(--font-sans);
     font-size: 14px;
     overflow-x: hidden;
 }
@@ -21,17 +21,30 @@ html, body {
     height: 100%;
 }
 
+a { color: var(--accent2); text-decoration: none; }
+a:hover { color: var(--accent-text); }
+
+input, textarea, select, button { font-family: var(--font-mono); }
+input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+::placeholder { color: var(--faint2); }
+
 /* Scrollbar */
 ::-webkit-scrollbar {
-    width: 4px;
+    width: 10px;
+    height: 10px;
 }
 ::-webkit-scrollbar-track {
     background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-    background: var(--border2);
-    border-radius: 2px;
+    background: var(--line2);
+    border-radius: 0;
 }
+
+::selection { background: var(--acc-c); }
 
 /* Animations */
 @keyframes fadeUp {
@@ -44,10 +57,12 @@ html, body {
         transform: translateY(0);
     }
 }
-
 .animate-fade-up {
     animation: fadeUp 0.4s ease both;
 }
+
+@keyframes vmsblink { 0%, 49% { opacity: 1 } 50%, 100% { opacity: 0 } }
+@keyframes vmspulse { 0%, 100% { opacity: .5 } 50% { opacity: 1 } }
 
 /* Utility resets */
 button {
@@ -56,7 +71,109 @@ button {
     border: none;
     background: none;
 }
-
 input {
     font-family: inherit;
 }
+
+/* ---- Shared "blueprint" design-language utilities ---- */
+
+/* Fixed background glow + grid, sits behind the app shell (see Layout.module.css) */
+.bpGlow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: var(--glowfield);
+    z-index: 0;
+}
+.bpGrid {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .5;
+    z-index: 0;
+    background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 44px 44px;
+}
+
+/* Translucent glass panel — the base look for cards/sections/asides */
+.glassPanel {
+    position: relative;
+    border: 1px solid var(--line);
+    background: var(--surf);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+/* Small red "+" marks pinned to a panel's corners. Combine with data-corners
+   ("tl-br" default, or "all") on an element carrying position:relative. */
+.cornerMarks { position: relative; }
+.cornerMarks::before,
+.cornerMarks::after {
+    content: '+';
+    position: absolute;
+    color: var(--accent);
+    font-size: 10px;
+    line-height: 1;
+    pointer-events: none;
+}
+.cornerMarks::before { top: -5px; left: -5px; }
+.cornerMarks::after { bottom: -5px; right: -5px; }
+
+/* Small uppercase pill badge, tinted red */
+.badge {
+    display: inline-block;
+    padding: 3px 9px;
+    font-size: 10px;
+    letter-spacing: .1em;
+    color: var(--accent-text);
+    border: 1px solid var(--acc-line);
+    background: var(--acc-a);
+}
+/* Solid/filled variant, for the primary status */
+.badgeSolid {
+    display: inline-block;
+    padding: 4px 10px;
+    font-size: 10px;
+    letter-spacing: .1em;
+    color: var(--hover-ink);
+    border: 1px solid var(--accent);
+    background: var(--accent-solid);
+}
+/* Neutral outlined variant, for secondary metadata */
+.badgeMuted {
+    display: inline-block;
+    padding: 3px 9px;
+    font-size: 10px;
+    letter-spacing: .1em;
+    color: var(--dim);
+    border: 1px solid var(--line2);
+}
+
+/* Primary CTA button */
+.btnAccent {
+    padding: 11px 20px;
+    border: 1px solid var(--accent);
+    background: var(--accent-solid);
+    color: var(--hover-ink);
+    font-size: 12px;
+    letter-spacing: .1em;
+    cursor: pointer;
+    box-shadow: 0 0 26px -8px var(--acc-glow);
+    transition: background .15s ease;
+}
+.btnAccent:hover { background: var(--accent); }
+
+/* Secondary/ghost button */
+.btnGhost {
+    padding: 11px 20px;
+    border: 1px solid var(--line2);
+    background: var(--surf-flat);
+    color: var(--ink2);
+    font-size: 12px;
+    letter-spacing: .1em;
+    cursor: pointer;
+    transition: border-color .15s ease, color .15s ease;
+}
+.btnGhost:hover { border-color: var(--acc-line-strong); color: var(--hover-ink); }
