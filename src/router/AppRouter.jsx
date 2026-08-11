@@ -19,7 +19,7 @@ import MeetingsPage from "../pages/MeetingsPage.jsx";
 
 // Placeholder για pages που δεν έχουν φτιαχτεί ακόμα
 const Soon = ({ name }) => (
-    <div style={{ padding: '32px', color: 'var(--muted2)' }}>
+    <div style={{ padding: '32px', color: 'var(--faint)' }}>
         {name} — coming soon
     </div>
 )

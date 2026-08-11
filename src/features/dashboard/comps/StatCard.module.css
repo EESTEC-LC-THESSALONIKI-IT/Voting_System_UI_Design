@@ -1,82 +1,59 @@
 .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: 18px 20px;
     position: relative;
-    overflow: hidden;
+    padding: 20px;
+    border: 1px solid var(--line);
+    background: var(--surf);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: border-color .15s ease;
     animation: fadeUp 0.4s ease both;
 }
 
-.bar {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
+.card:hover {
+    border-color: var(--acc-line);
 }
-
-/* Color variants */
-.color-g .bar  { background: linear-gradient(90deg, var(--green2), transparent); }
-.color-au .bar { background: linear-gradient(90deg, var(--gold), transparent); }
-.color-b .bar  { background: linear-gradient(90deg, var(--blue), transparent); }
-.color-r .bar  { background: linear-gradient(90deg, var(--red), transparent); }
 
 .icon {
     width: 34px;
     height: 34px;
-    border-radius: 9px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 14px;
+    border: 1px solid var(--acc-line);
+    background: var(--acc-a);
+    color: var(--accent2);
 }
 
-.icon-g  { background: rgba(74,124,89,0.18); color: var(--green3); }
-.icon-au { background: rgba(201,153,58,0.18); color: var(--gold2); }
-.icon-b  { background: rgba(74,127,165,0.18); color: #7EC8E3; }
-.icon-r  { background: rgba(192,84,74,0.18); color: #E08A82; }
-
 .label {
-    font-size: 10.5px;
-    font-family: var(--font-mono), serif;
-    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: .2em;
+    color: var(--dim2);
     text-transform: uppercase;
-    letter-spacing: 0.07em;
-    margin-bottom: 6px;
 }
 
 .value {
-    font-family: var(--font-serif), Serif, sans-serif;
-    font-size: 30px;
+    font-size: 34px;
     font-weight: 700;
+    letter-spacing: -.02em;
     line-height: 1;
-    margin-bottom: 8px;
-    color: var(--text);
+    color: var(--ink);
 }
 
 .delta {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    font-size: 11px;
-    font-family: var(--font-mono), serif;
-    padding: 2px 7px;
-    border-radius: 20px;
-}
-
-.deltaUp {
-    background: rgba(107,174,120,0.12);
-    color: var(--green3);
-}
-
-.deltaDown {
-    background: rgba(192,84,74,0.12);
-    color: #E08A82;
+    display: inline-block;
+    align-self: flex-start;
+    padding: 3px 8px;
+    font-size: 10px;
+    letter-spacing: .06em;
+    color: var(--accent-text);
+    border: 1px solid var(--acc-line);
+    background: var(--acc-a);
 }
 
 .sub {
-    font-size: 11.5px;
-    color: var(--muted2);
-    margin-top: 6px;
+    font-size: 11px;
+    color: var(--faint);
 }

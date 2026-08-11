@@ -26,7 +26,9 @@ export default function SidebarUser() {
                 <div className={styles.avatar}>{getInitials()}</div>
                 <div className={styles.info}>
                     <div className={styles.name}>{displayName}</div>
-                    <span className={styles.badge}>● {roleDisplay}</span>
+                    <div className={styles.badge}>
+                        <span className={styles.dot} />{roleDisplay.toUpperCase()}
+                    </div>
                 </div>
                 <Icon name="moreHorizontal" size={14} className={styles.moreIcon} />
             </div>

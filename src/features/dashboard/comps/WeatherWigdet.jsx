@@ -22,13 +22,11 @@ export default function WeatherWidget({ data }) {
     return (
         <div className={styles.widget}>
             <div className={styles.iconWrapper}>
-                <Icon name={details.icon} size={24} />
+                <Icon name={details.icon} size={20} />
             </div>
-            <div className={styles.info}>
-                <p className={styles.temp}>{Math.round(temperature)}°C</p>
-                <p className={styles.condition}>{details.label}</p>
-                <p className={styles.location}>Thessaloniki</p>
-            </div>
+            <p className={styles.temp}>{Math.round(temperature)}°C</p>
+            <p className={styles.condition}>{details.label}</p>
+            <p className={styles.location}>Thessaloniki</p>
         </div>
     );
 }

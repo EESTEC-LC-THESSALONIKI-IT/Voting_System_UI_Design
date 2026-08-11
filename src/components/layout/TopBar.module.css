@@ -1,17 +1,19 @@
 .topbar {
-    height: var(--topbar-h);
-    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    min-height: var(--topbar-h);
     display: flex;
     align-items: center;
-    padding: 0 28px;
-    gap: 14px;
-    background: var(--surface);
-    flex-shrink: 0;
-    font-size: 30px;
+    gap: 20px;
+    padding: 14px 32px;
+    border-bottom: 1px solid var(--line);
+    background: var(--top-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
 }
 
 .left {
     flex: 1;
+    min-width: 0;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -19,5 +21,6 @@
 
 .actions {
     display: flex;
-    gap: 8px;
+    align-items: center;
+    gap: 9px;
 }

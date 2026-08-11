@@ -5,12 +5,12 @@
 }
 
 .state {
-    color: var(--muted2);
+    color: var(--faint);
     font-size: var(--font-sm);
 }
 
 .stateError {
-    color: var(--red);
+    color: var(--accent-text);
     font-size: var(--font-sm);
 }
 
@@ -24,18 +24,16 @@
 
 .label {
     font-size: var(--font-sm);
-    font-weight: 500;
-    color: var(--muted2);
+    color: var(--dim2);
     white-space: nowrap;
 }
 
 .select {
     flex: 1;
-    padding: var(--space-2) var(--space-3);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    color: var(--text);
+    padding: 10px 14px;
+    background: var(--input);
+    border: 1px solid var(--line2);
+    color: var(--ink);
     font-size: var(--font-sm);
     cursor: pointer;
 }
@@ -51,10 +49,11 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
-    padding: var(--space-4);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
+    padding: 20px 22px;
+    background: var(--surf);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
 }
 
 .checkRow {
@@ -72,8 +71,7 @@
 
 .checkLabel {
     font-size: var(--font-sm);
-    font-weight: 500;
-    color: var(--text);
+    color: var(--ink);
 }
 
 .actions {
@@ -86,42 +84,36 @@
 
 .badgeNone {
     font-size: var(--font-xs);
-    color: var(--muted2);
-    padding: 2px var(--space-2);
-    border: 1px solid var(--border2);
-    border-radius: var(--radius-sm);
+    color: var(--faint);
+    padding: 3px 9px;
+    border: 1px solid var(--line2);
 }
 
 .badgeOpen {
     font-size: var(--font-xs);
-    color: var(--green2);
-    padding: 2px var(--space-2);
-    background: color-mix(in srgb, var(--green2) 12%, transparent);
-    border: 1px solid color-mix(in srgb, var(--green2) 30%, transparent);
-    border-radius: var(--radius-sm);
+    color: var(--accent-text);
+    padding: 3px 9px;
+    background: var(--acc-a);
+    border: 1px solid var(--acc-line);
 }
 
 .badgeClosed {
     font-size: var(--font-xs);
-    color: var(--muted2);
-    padding: 2px var(--space-2);
-    background: color-mix(in srgb, var(--muted2) 10%, transparent);
-    border: 1px solid var(--border2);
-    border-radius: var(--radius-sm);
+    color: var(--dim);
+    padding: 3px 9px;
+    border: 1px solid var(--line2);
 }
 
 /* Buttons */
 
 .btn {
-    padding: var(--space-2) var(--space-4);
-    background: color-mix(in srgb, var(--accent) 15%, transparent);
-    color: var(--accent);
-    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
-    border-radius: var(--radius-sm);
+    padding: 9px 16px;
+    background: var(--acc-a);
+    color: var(--accent-text);
+    border: 1px solid var(--acc-line);
     font-size: var(--font-sm);
-    font-weight: 500;
     cursor: pointer;
-    transition: opacity 0.15s;
+    transition: background .15s ease, color .15s ease;
 }
 
 .btn:disabled {
@@ -130,13 +122,14 @@
 }
 
 .btn:hover:not(:disabled) {
-    opacity: 0.85;
+    background: var(--accent-solid);
+    color: var(--hover-ink);
 }
 
 .btnPrimary {
-    background: color-mix(in srgb, var(--green2) 15%, transparent);
-    color: var(--green2);
-    border-color: color-mix(in srgb, var(--green2) 30%, transparent);
+    background: var(--accent-solid);
+    color: var(--hover-ink);
+    border-color: var(--accent);
 }
 
 /* Rounds list */
@@ -149,9 +142,9 @@
 
 .roundsTitle {
     font-size: var(--font-xs);
-    color: var(--muted2);
+    color: var(--faint);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.1em;
     margin-bottom: var(--space-1);
 }
 
@@ -159,32 +152,28 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: var(--space-2) var(--space-3);
-    background: color-mix(in srgb, var(--surface2) 50%, transparent);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    background: var(--surf-flat);
+    border: 1px solid var(--line-soft);
 }
 
 .roundLabel {
     font-size: var(--font-sm);
-    color: var(--text);
-    font-weight: 500;
+    color: var(--ink);
 }
 
 .roundStatus {
     font-size: var(--font-xs);
-    padding: 2px var(--space-2);
-    border-radius: var(--radius-sm);
+    padding: 2px 8px;
+    border: 1px solid var(--line2);
 }
 
 .roundActive {
-    color: var(--green2);
-    background: color-mix(in srgb, var(--green2) 12%, transparent);
-    border: 1px solid color-mix(in srgb, var(--green2) 30%, transparent);
+    color: var(--accent-text);
+    background: var(--acc-a);
+    border-color: var(--acc-line);
 }
 
 .roundClosed {
-    color: var(--muted2);
-    background: color-mix(in srgb, var(--muted2) 10%, transparent);
-    border: 1px solid var(--border2);
+    color: var(--dim);
 }

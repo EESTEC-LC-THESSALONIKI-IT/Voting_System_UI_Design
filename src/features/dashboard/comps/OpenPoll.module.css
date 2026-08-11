@@ -1,12 +1,12 @@
 .poll {
     padding: 16px 22px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--line-soft);
     cursor: pointer;
-    transition: background 0.15s;
+    transition: background .15s ease;
 }
 
 .poll:hover {
-    background: rgba(74,124,89,0.04);
+    background: var(--surf-hover);
 }
 
 .poll:last-child {
@@ -18,31 +18,31 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: 12px;
-    margin-bottom: 9px;
+    margin-bottom: 10px;
 }
 
 .question {
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 500;
-    line-height: 1.45;
+    line-height: 1.5;
     flex: 1;
-    color: var(--text);
+    color: var(--ink);
 }
 
 .statusOpen {
-    font-size: 10.5px;
-    font-family: var(--font-mono);
-    padding: 3px 9px;
-    border-radius: 20px;
     flex-shrink: 0;
-    background: rgba(107,174,120,0.14);
-    color: var(--green3);
+    padding: 3px 9px;
+    font-size: 10px;
+    letter-spacing: .1em;
+    color: var(--accent-text);
+    border: 1px solid var(--acc-line);
+    background: var(--acc-a);
 }
 
 .meta {
     display: flex;
-    gap: 14px;
-    margin-bottom: 10px;
+    gap: 16px;
+    margin-bottom: 12px;
 }
 
 .metaItem {
@@ -50,8 +50,7 @@
     align-items: center;
     gap: 5px;
     font-size: 11px;
-    font-family: var(--font-mono);
-    color: var(--muted2);
+    color: var(--faint);
 }
 
 .options {
@@ -61,23 +60,22 @@
 }
 
 .option {
-    font-size: 12px;
-    padding: 6px 13px;
-    border-radius: 20px;
-    border: 1px solid var(--border2);
-    color: var(--muted2);
-    transition: all 0.15s;
-    background: none;
+    font-size: 11px;
+    padding: 8px 13px;
+    border: 1px solid var(--line2);
+    color: var(--dim);
+    background: var(--surf-flat);
+    transition: border-color .15s ease, color .15s ease, background .15s ease;
 }
 
 .option:hover {
-    border-color: var(--green2);
-    color: var(--green3);
-    background: rgba(74,124,89,0.08);
+    border-color: var(--accent);
+    color: var(--hover-ink);
+    background: var(--acc-b);
 }
 
 .optionSelected {
-    background: rgba(74,124,89,0.18);
-    color: var(--green3);
-    border-color: var(--green2);
+    border-color: var(--accent);
+    color: var(--hover-ink);
+    background: var(--acc-b);
 }

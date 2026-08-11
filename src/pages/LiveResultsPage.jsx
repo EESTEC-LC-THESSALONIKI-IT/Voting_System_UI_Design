@@ -46,7 +46,7 @@ function CandidateRow({ candidate, totalVotes, rank }) {
     const blankPct = pct(blankVotes, candidateTotal)
 
     return (
-        <div className={`${styles.candidateCard} ${rank === 1 ? styles.candidateLeader : ''}`}>
+        <div className={`${styles.candidateCard} ${rank === 1 ? styles.candidateLeader : ''} cornerMarks`}>
             <div className={styles.candidateHeader}>
                 {rank === 1 && <span className={styles.leadBadge}>LEADING</span>}
                 <span className={styles.candidateName}>{candidateName}</span>
@@ -118,6 +118,8 @@ export default function LiveResultsPage() {
 
     return (
         <main className={styles.page}>
+            <div className="bpGlow" />
+            <div className="bpGrid" />
 
             {/* Top bar */}
             <div className={styles.topBar}>

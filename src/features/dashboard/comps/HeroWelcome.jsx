@@ -99,19 +99,16 @@ export default function HeroWelcome() { // Removed { date } prop
     const displayName = userLoading ? 'Loading...' : user?.username || 'User';
 
     return (
-        <div className={styles.hero}>
-            <div className={styles.glow} />
-            <div className={styles.bar} />
-
+        <div className={`${styles.hero} cornerMarks`}>
             <div className={styles.left}>
                 <p className={styles.greeting}>
                     <span className={styles.greetingLine} />
-                    {/* Now using the live formattedDate instead of the prop */}
-                    {formattedDate}
+                    {formattedDate.toUpperCase()}
                 </p>
                 <h1 className={styles.title}>
-                    Welcome back,<br />
-                    <span className={styles.highlight}>{displayName}.</span>
+                    welcome back,<br />
+                    <span className={styles.highlight}>{displayName}</span>
+                    <span className={styles.cursor}>_</span>
                 </h1>
                 <p className={styles.subtitle}>
                     You have <strong>2 open polls</strong> awaiting member votes,{' '}

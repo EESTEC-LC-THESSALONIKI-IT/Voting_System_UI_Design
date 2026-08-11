@@ -18,7 +18,7 @@ function ResultBar({ result, animate }) {
                     className={styles.barFill}
                     style={{
                         width: animate ? `${result.pct}%` : '0%',
-                        background: result.winner ? 'var(--green2)' : 'var(--muted)'
+                        background: result.winner ? 'var(--accent2)' : 'var(--faint)'
                     }}
                 />
             </div>
@@ -43,7 +43,7 @@ export default function ClosedPoll({ poll }) {
         <div ref={ref} className={styles.poll}>
             <div className={styles.header}>
                 <p className={styles.question}>{poll.question}</p>
-                <span className={styles.statusClosed}>Closed · {poll.closedDate}</span>
+                <span className={styles.statusClosed}>CLOSED · {poll.closedDate}</span>
             </div>
             <p className={styles.meta}>
                 <Icon name="users" size={11} /> {poll.voted} / {poll.total} voted · {Math.round(poll.voted / (poll.total || 1) * 100)}% turnout

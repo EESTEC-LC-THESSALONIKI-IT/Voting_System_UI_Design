@@ -88,7 +88,7 @@ export default function EventsPage({ currentUserId }) {
             </div>
 
             {showForm && (
-                <div className={styles.formCard}>
+                <div className={`${styles.formCard} cornerMarks`}>
                     <form onSubmit={handleSubmit} className={styles.form}>
                         {/* Title */}
                         <div className={styles.field}>
@@ -204,7 +204,7 @@ export default function EventsPage({ currentUserId }) {
                     <p className={styles.state}>No events yet.</p>
                 ) : (
                     events.map(event => (
-                        <div key={event.id} className={styles.card}>
+                        <div key={event.id} className={`${styles.card} cornerMarks`}>
                             <div className={styles.cardTop}>
                                 <span className={styles.badge}>{event.type}</span>
                                 <span className={styles.location}>📍 {event.hostingLC}</span>

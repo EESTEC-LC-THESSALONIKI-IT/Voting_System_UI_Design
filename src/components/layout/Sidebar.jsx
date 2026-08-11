@@ -61,7 +61,6 @@ export default function Sidebar() {
 
     return (
         <aside className={styles.sidebar}>
-            <div className={styles.glow} />
             <Sidebarlogo />
             <nav className={styles.nav}>
                 {nav.map(group => (
