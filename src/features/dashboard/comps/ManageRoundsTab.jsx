@@ -29,17 +29,31 @@ export default function ManageRoundsTab() {
     const [closingRound, setClosingRound] = useState(null)
     const [error, setError] = useState(null)
 
+    const [loadError, setLoadError] = useState(null)
+    const [usersError, setUsersError] = useState(null)
+
+    // Meetings and users load independently: a failing /users call must not
+    // hide the meeting list (users are only needed for names in round cards).
     useEffect(() => {
-        Promise.all([getAllMeetings(), getAllUsers()])
-            .then(([meetingData, userData]) => {
+        getAllMeetings()
+            .then(meetingData => {
                 const sorted = [...meetingData].sort(
                     (a, b) => new Date(b.meetingDate) - new Date(a.meetingDate)
                 )
                 setMeetings(sorted)
-                setUsers(userData)
             })
-            .catch(() => {})
+            .catch(err => {
+                console.error('Failed to load meetings', err)
+                setLoadError(`Failed to load meetings (${err?.response?.status ?? 'network error'}).`)
+            })
             .finally(() => setMeetingsLoading(false))
+
+        getAllUsers()
+            .then(setUsers)
+            .catch(err => {
+                console.error('Failed to load users', err)
+                setUsersError(`Failed to load users (${err?.response?.status ?? 'network error'}) — member names may be missing.`)
+            })
     }, [])
 
     const loadMeetingDetails = async (meetingId) => {
@@ -132,6 +146,12 @@ export default function ManageRoundsTab() {
                     ))}
                 </select>
             </div>
+
+            {loadError && <p className={styles.stateError}>{loadError}</p>}
+            {usersError && <p className={styles.stateError}>{usersError}</p>}
+            {!meetingsLoading && !loadError && meetings.length === 0 && (
+                <p className={styles.state}>No meetings found.</p>
+            )}
 
             {selectedMeetingId && detailLoading && (
                 <p className={styles.state}>Loading...</p>
