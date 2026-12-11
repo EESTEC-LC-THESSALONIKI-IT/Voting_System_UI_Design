@@ -47,3 +47,8 @@
     border-color: var(--acc-line-strong);
     color: var(--hover-ink);
 }
+
+/* ── Phone layout ─────────────────────────────────────────── */
+@media (max-width: 640px) {
+    .card { padding: 16px; }
+}

@@ -26,3 +26,17 @@
     align-items: center;
     gap: 9px;
 }
+
+.menuBtn { display: none; }
+.bell { display: contents; }
+
+@media (max-width: 860px) {
+    .topbar {
+        gap: 10px;
+        padding: 10px 14px;
+    }
+    .menuBtn { display: block; flex: none; }
+    /* breadcrumb + role tag don't fit; the search takes the room */
+    .left { display: none; }
+    .bell { display: none; }
+}

@@ -6,6 +6,8 @@ import SideBarUser from './SideBarUser'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth'
 import { useUnseen } from '../../hooks/useUnseen'
+import useUiStore from '../../services/uiStore'
+import { useEffect } from 'react'
 
 const NAV_PUBLIC = [
     {
@@ -53,6 +55,16 @@ export default function Sidebar() {
     const navigate = useNavigate()
     const location = useLocation()
     const { user, isPrivileged } = useAuth()
+    const { navOpen, closeNav } = useUiStore()
+
+    // Phone drawer: close on navigation and on Escape
+    useEffect(() => { closeNav() }, [location.pathname, closeNav])
+    useEffect(() => {
+        if (!navOpen) return
+        const onKey = (e) => { if (e.key === 'Escape') closeNav() }
+        window.addEventListener('keydown', onKey)
+        return () => window.removeEventListener('keydown', onKey)
+    }, [navOpen, closeNav])
 
     const active = Object.entries(NAV_ROUTE_MAP).find(
         ([, route]) => location.pathname === route
@@ -64,7 +76,9 @@ export default function Sidebar() {
     const nav = isPrivileged ? [...NAV_PUBLIC, ...NAV_PRIVILEGED] : NAV_PUBLIC
 
     return (
-        <aside className={styles.sidebar}>
+        <>
+        {navOpen && <div className={styles.backdrop} onClick={closeNav} aria-hidden="true" />}
+        <aside className={`${styles.sidebar} ${navOpen ? styles.open : ''}`}>
             <Sidebarlogo />
             <nav className={styles.nav}>
                 {nav.map(group => (
@@ -79,5 +93,6 @@ export default function Sidebar() {
             </nav>
             <SideBarUser />
         </aside>
+        </>
     )
 }

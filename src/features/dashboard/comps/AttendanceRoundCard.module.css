@@ -260,3 +260,24 @@
     border: 1px solid var(--acc-line);
     background: var(--acc-a);
 }
+
+/* ── Phone layout ─────────────────────────────────────────── */
+@media (max-width: 640px) {
+    .header { flex-wrap: wrap; }
+    .headerToggle { padding: 12px 14px; }
+    .body { padding: 14px 12px; }
+    /* table -> one card per member: name + status, buttons underneath */
+    .table thead { display: none; }
+    .table, .table tbody { display: block; }
+    .table tbody tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        border-bottom: 1px solid var(--line-soft);
+    }
+    .table tbody tr:last-child { border-bottom: none; }
+    .table td { padding: 10px 12px; border-bottom: none; }
+    .table td:nth-child(3) { grid-column: 1 / -1; padding-top: 0; }
+    .actions { width: 100%; }
+    .btnIn, .btnOut { flex: 1; min-height: 40px; }
+}

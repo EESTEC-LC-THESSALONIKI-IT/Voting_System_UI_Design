@@ -174,3 +174,8 @@
     opacity: 0.5;
     cursor: not-allowed;
 }
+
+/* ── Phone layout ─────────────────────────────────────────── */
+@media (max-width: 640px) {
+    .row { grid-template-columns: 1fr; }
+}

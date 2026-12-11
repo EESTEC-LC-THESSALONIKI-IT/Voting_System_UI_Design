@@ -177,3 +177,11 @@
 .roundClosed {
     color: var(--dim);
 }
+
+/* ── Phone layout ─────────────────────────────────────────── */
+@media (max-width: 640px) {
+    .panel { padding: 14px 12px; }
+    .checkRow { flex-wrap: wrap; gap: 10px; }
+    .selectRow { flex-wrap: wrap; }
+    .select { min-width: 0; max-width: 100%; }
+}

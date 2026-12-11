@@ -18,3 +18,9 @@
     gap: 16px;
     align-items: start;
 }
+
+/* ── Phone layout ─────────────────────────────────────────── */
+@media (max-width: 640px) {
+    .content { padding: 18px 14px 40px; }
+    .mainGrid, .bottomGrid { grid-template-columns: 1fr; }
+}

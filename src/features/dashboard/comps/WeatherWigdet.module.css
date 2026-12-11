@@ -39,3 +39,8 @@
     color: var(--faint);
     text-transform: uppercase;
 }
+
+/* ── Phone layout ─────────────────────────────────────────── */
+@media (max-width: 640px) {
+    .widget { flex: none; }
+}

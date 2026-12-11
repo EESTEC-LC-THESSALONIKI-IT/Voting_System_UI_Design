@@ -86,3 +86,16 @@
     font-size: 12px;
     color: var(--faint);
 }
+
+@media (max-width: 860px) {
+    .search {
+        flex: 1;
+        width: auto;
+        min-width: 0;
+    }
+    .dropdown {
+        width: auto;
+        right: 0;
+        min-width: 0;
+    }
+}
