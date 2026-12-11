@@ -1,18 +1,6 @@
 import Icon from '../../../components/ui/Icon'
 import styles from './EventItem.module.css'
-
-const typeLabels = {
-    ADVANCED_SKILLS_WORKSHOP: 'Advanced Workshop',
-    CONGRESS: 'Congress',
-    EXCHANGE: 'Exchange',
-    HOBOM: 'HOBOM',
-    IMW: 'IMW',
-    LRM: 'LRM',
-    OPERATIONAL: 'Operational',
-    SUBOM: 'SUBOM',
-    WIBOM: 'WIBOM',
-    WORKSHOP: 'Workshop',
-}
+import { eventTypeLabel } from '../../../config/eventTypes'
 
 export default function EventItem({ event }) {
     // Extract date components from startTime
@@ -43,7 +31,7 @@ export default function EventItem({ event }) {
                 </div>
             </div>
             <span className={styles.tag}>
-                {typeLabels[event.type] ?? event.type}
+                {eventTypeLabel(event.type)}
             </span>
         </div>
     )

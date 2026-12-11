@@ -4,19 +4,7 @@ import { eventMatches } from '../utils/search'
 import { useEvents, useCreateEvent } from '../hooks/useEvents'
 import { useAuth } from '../hooks/useAuth'
 import styles from './EventPage.module.css'
-
-const EVENT_TYPES = [
-    'ADVANCED_SKILLS_WORKSHOP',
-    'CONGRESS',
-    'EXCHANGE',
-    'HOBOM',
-    'IMW',
-    'LRM',
-    'OPERATIONAL',
-    'SUBOM',
-    'WIBOM',
-    'WORKSHOP',
-]
+import { EVENT_TYPES, eventTypeLabel } from '../config/eventTypes'
 
 export default function EventsPage({ currentUserId }) {
     const { data: events = [], isLoading, isError } = useEvents()
@@ -156,7 +144,7 @@ export default function EventsPage({ currentUserId }) {
                                 <option value="">Select a type</option>
                                 {EVENT_TYPES.map(type => (
                                     <option key={type} value={type}>
-                                        {type.replace(/_/g, ' ')}
+                                        {eventTypeLabel(type)}
                                     </option>
                                 ))}
                             </select>
@@ -226,7 +214,7 @@ export default function EventsPage({ currentUserId }) {
                     shownEvents.map(event => (
                         <div key={event.id} className={`${styles.card} cornerMarks`}>
                             <div className={styles.cardTop}>
-                                <span className={styles.badge}>{event.type}</span>
+                                <span className={styles.badge}>{eventTypeLabel(event.type)}</span>
                                 <span className={styles.location}>📍 {event.hostingLC}</span>
                             </div>
                             <h2 className={styles.eventTitle}>{event.title}</h2>

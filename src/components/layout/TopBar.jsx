@@ -1,5 +1,7 @@
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 import Icon from '../ui/Icon'
+import { useAuth } from '../../hooks/useAuth'
+import { navLabelForPath } from '../../config/nav'
 import styles from './TopBar.module.css'
 import Breadcrumb from '../ui/BreadCrumb'
 import RoleTag from '../ui/RoleTag'
@@ -7,8 +9,12 @@ import SearchBar from '../ui/SearchBar'
 import IconButton from '../ui/IconButton'
 import useUiStore from '../../services/uiStore'
 
-export default function Topbar({ section = 'Dashboard', role = 'captain' }) {
+export default function Topbar() {
     const navigate = useNavigate()
+    const { pathname } = useLocation()
+    const { user } = useAuth()
+    const section = navLabelForPath(pathname)
+    const role = user?.role
     const openNav = useUiStore(s => s.openNav)
 
     return (
@@ -20,7 +26,7 @@ export default function Topbar({ section = 'Dashboard', role = 'captain' }) {
             </div>
             <div className={styles.left}>
                 <Breadcrumb items={['EESTEC', section]} />
-                <RoleTag role={role} />
+                {role && <RoleTag role={role} />}
             </div>
             <SearchBar placeholder="Search members, events…" />
             <div className={styles.actions}>
