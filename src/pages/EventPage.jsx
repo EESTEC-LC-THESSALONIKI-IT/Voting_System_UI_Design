@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { eventMatches } from '../utils/search'
 import { useEvents, useCreateEvent } from '../hooks/useEvents'
+import { useAuth } from '../hooks/useAuth'
 import styles from './EventPage.module.css'
 
 const EVENT_TYPES = [
@@ -23,6 +24,7 @@ export default function EventsPage({ currentUserId }) {
     const search = (searchParams.get('search') ?? '').trim()
     const { mutate: createEvent, isPending, isError: createError, error } = useCreateEvent()
 
+    const { isPrivileged } = useAuth()
     const [showForm, setShowForm] = useState(false)
     const [form, setForm] = useState({
         title: '',
@@ -88,15 +90,17 @@ export default function EventsPage({ currentUserId }) {
                     <h1 className={styles.title}>Events</h1>
                     <p className={styles.subtitle}>Manage upcoming & recent activity</p>
                 </div>
-                <button
-                    className={styles.createBtn}
-                    onClick={() => setShowForm(v => !v)}
-                >
-                    {showForm ? 'Cancel' : '+ Create Event'}
-                </button>
+                {isPrivileged && (
+                    <button
+                        className={styles.createBtn}
+                        onClick={() => setShowForm(v => !v)}
+                    >
+                        {showForm ? 'Cancel' : '+ Create Event'}
+                    </button>
+                )}
             </div>
 
-            {showForm && (
+            {isPrivileged && showForm && (
                 <div className={`${styles.formCard} cornerMarks`}>
                     <form onSubmit={handleSubmit} className={styles.form}>
                         {/* Title */}
