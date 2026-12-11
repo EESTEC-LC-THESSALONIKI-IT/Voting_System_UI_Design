@@ -1,10 +1,12 @@
 import styles from './RoleTag.module.css'
+import { roleLabel } from '../../config/roles'
 
-export default function RoleTag({ role = 'member' }) {
-    const variant = role.toLowerCase()
+// Shows ADMIN / MODERATOR / MEMBER for the backend role USER / MODERATOR / ADMIN.
+export default function RoleTag({ role }) {
+    const variant = role?.toLowerCase()
     return (
-        <span className={`${styles.tag} ${styles[variant]}`}>
-      {role.charAt(0).toUpperCase() + role.slice(1)}
+        <span className={`${styles.tag} ${styles[variant] ?? ''}`}>
+      {roleLabel(role)}
     </span>
     )
 }

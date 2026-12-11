@@ -152,10 +152,14 @@ export async function changePassword(userId, currentPassword, newPassword) {
     }
 }
 
+// Only USER and MODERATOR can be set from the UI; the backend has no promote-admin endpoint.
 export async function updateUserRole(targetUserId, newRole, adminId) {
-    const endpoint = newRole === 'MODERATOR'
-        ? `/users/${targetUserId}/promote-moderator`
-        : `/users/${targetUserId}/demote`
+    const endpoints = {
+        MODERATOR: `/users/${targetUserId}/promote-moderator`,
+        USER: `/users/${targetUserId}/demote`,
+    }
+    const endpoint = endpoints[newRole]
+    if (!endpoint) throw new Error(`Role ${newRole} can't be set here.`)
     const { data } = await client.patch(endpoint, null, { params: { adminId } })
     return data
 }

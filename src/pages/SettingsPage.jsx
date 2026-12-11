@@ -8,6 +8,7 @@ import {
     updateUserRole,
 } from '../services/dashboardApi'
 import styles from './SettingsPage.module.css'
+import { roleLabel } from '../config/roles'
 
 export default function SettingsPage() {
     const { user, isPrivileged, isAdmin } = useAuth()
@@ -27,7 +28,7 @@ export default function SettingsPage() {
                         <div className={styles.avatarName}>
                             {user.username}
                             <span className={`${styles.badge} ${styles[user.role?.toLowerCase()]}`}>
-                                {user.role}
+                                {roleLabel(user.role)}
                             </span>
                         </div>
                         <div className={styles.avatarRole}>ID #{user.userId}</div>
@@ -189,7 +190,7 @@ function RoleManagement({ adminId, isAdmin }) {
         setStatus(null)
         try {
             await updateUserRole(found.id, role, adminId)
-            setStatus(`Role updated to ${role}.`)
+            setStatus(`Role updated to ${roleLabel(role)}.`)
             setFound(f => ({ ...f, role }))
         } catch (err) {
             setStatus(err.message ?? 'Failed to update role.')
@@ -217,17 +218,18 @@ function RoleManagement({ adminId, isAdmin }) {
             {found && (
                 <div className={styles.roleRow}>
                     <span className={styles.roleName}>{found.username}</span>
-                    <span className={styles.roleTag}>{found.role}</span>
-                    {isAdmin ? (
+                    <span className={styles.roleTag}>{roleLabel(found.role)}</span>
+                    {found.role === 'ADMIN' ? (
+                        <span className={styles.hint}>Admin roles can't be changed here.</span>
+                    ) : isAdmin ? (
                         <>
                             <select
                                 className={styles.select}
                                 value={role}
                                 onChange={e => setRole(e.target.value)}
                             >
-                                <option value="USER">User</option>
+                                <option value="USER">Member</option>
                                 <option value="MODERATOR">Moderator</option>
-                                <option value="ADMIN">Admin</option>
                             </select>
                             <button
                                 className={`${styles.btn} ${styles.primary}`}

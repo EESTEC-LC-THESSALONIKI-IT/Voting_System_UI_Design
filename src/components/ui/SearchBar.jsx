@@ -7,6 +7,7 @@ import { getAllEvents } from '../../services/eventsApi'
 import { isHiddenUser } from '../../config/hiddenUsers'
 import { fullName, userMatches, eventMatches } from '../../utils/search'
 import styles from './SearchBar.module.css'
+import { eventTypeLabel } from '../../config/eventTypes'
 
 const MAX_PER_GROUP = 5
 
@@ -40,7 +41,7 @@ export default function SearchBar({ placeholder = 'Search…' }) {
             .filter(e => eventMatches(e, q))
             .slice(0, MAX_PER_GROUP)
             .map(e => ({
-                key: `e${e.id}`, group: 'Events', label: e.title, sub: e.type?.replace(/_/g, ' '),
+                key: `e${e.id}`, group: 'Events', label: e.title, sub: eventTypeLabel(e.type),
                 to: `/events?search=${encodeURIComponent(e.title ?? '')}`,
             })),
     ] : []
