@@ -5,6 +5,7 @@ import Navgroup from './Navgroup'
 import SideBarUser from './SideBarUser'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth'
+import { useUnseen } from '../../hooks/useUnseen'
 
 const NAV_PUBLIC = [
     {
@@ -51,11 +52,14 @@ const NAV_ROUTE_MAP = {
 export default function Sidebar() {
     const navigate = useNavigate()
     const location = useLocation()
-    const { isPrivileged } = useAuth()
+    const { user, isPrivileged } = useAuth()
 
     const active = Object.entries(NAV_ROUTE_MAP).find(
         ([, route]) => location.pathname === route
     )?.[0] ?? 'dashboard'
+
+    // Dot on Events / Announcements / Polls / Reports when they have something new
+    const unseen = useUnseen(user?.userId, active, isPrivileged)
 
     const nav = isPrivileged ? [...NAV_PUBLIC, ...NAV_PRIVILEGED] : NAV_PUBLIC
 
@@ -68,6 +72,7 @@ export default function Sidebar() {
                         key={group.group}
                         group={group}
                         active={active}
+                        unseen={unseen}
                         onSelect={(id) => navigate(NAV_ROUTE_MAP[id])}
                     />
                 ))}

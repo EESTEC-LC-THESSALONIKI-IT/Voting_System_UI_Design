@@ -64,3 +64,14 @@
     border: 1px solid var(--acc-line);
     background: var(--acc-a);
 }
+
+/* "New since your last visit" dot (same look as the old bell dot) */
+.dot {
+    position: relative;
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin-right: 2px;
+    background: var(--accent);
+    box-shadow: 0 0 8px 1px var(--acc-glow);
+}

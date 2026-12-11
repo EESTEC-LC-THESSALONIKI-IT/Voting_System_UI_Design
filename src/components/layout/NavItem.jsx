@@ -13,7 +13,7 @@ const iconMap = {
     'user': 'user',
 }
 
-export default function NavItem({ item, active, onSelect }) {
+export default function NavItem({ item, active, onSelect, hasNew = false }) {
     const isActive = active === item.id
 
     return (
@@ -27,6 +27,7 @@ export default function NavItem({ item, active, onSelect }) {
             <Icon name={iconMap[item.icon]} className={styles.icon} />
             <span className={styles.label}>{item.label}</span>
             {item.chip && <span className={styles.chip}>{item.chip}</span>}
+            {hasNew && <span className={styles.dot} title="New since your last visit" aria-label="new" />}
         </button>
     )
 }
