@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useAnnouncements, useCreateAnnouncement } from '../hooks/useAnnouncements'
 import styles from './AnnouncementsPage.module.css'
 import { useDismissed } from "../hooks/useDismissed.js";
+import { useAuth } from "../hooks/useAuth";
 
 
 const PRIORITIES = ['LOW', 'MEDIUM', 'HIGH']
@@ -17,6 +18,7 @@ export default function AnnouncementsPage() {
     const { mutate: create, isPending, isError, error } = useCreateAnnouncement()
     const { dismiss, isVisible } = useDismissed()
 
+    const { isPrivileged } = useAuth()
     const [showForm, setShowForm] = useState(false)
     const [form, setForm] = useState({ title: '', content: '', priority: 'HIGH' })
 
@@ -39,12 +41,14 @@ export default function AnnouncementsPage() {
                     <h1 className={styles.title}>Announcements</h1>
                     <p className={styles.subtitle}>Board-wide notices and updates</p>
                 </div>
-                <button className={styles.createBtn} onClick={() => setShowForm(v => !v)}>
-                    {showForm ? 'Cancel' : '+ New Announcement'}
-                </button>
+                {isPrivileged && (
+                    <button className={styles.createBtn} onClick={() => setShowForm(v => !v)}>
+                        {showForm ? 'Cancel' : '+ New Announcement'}
+                    </button>
+                )}
             </div>
 
-            {showForm && (
+            {isPrivileged && showForm && (
                 <div className={`${styles.formCard} cornerMarks`}>
                     <form onSubmit={handleSubmit} className={styles.form}>
                         <div className={styles.row}>
