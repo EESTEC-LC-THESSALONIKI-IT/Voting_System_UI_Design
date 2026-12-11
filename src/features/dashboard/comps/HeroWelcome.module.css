@@ -66,3 +66,9 @@
     color: var(--accent-text);
     font-weight: 500;
 }
+
+/* ── Phone layout ─────────────────────────────────────────── */
+@media (max-width: 640px) {
+    .hero { flex-direction: column; gap: 18px; padding: 22px 18px; }
+    .title { font-size: 28px; }
+}

@@ -75,3 +75,10 @@
     flex-direction: column;
     gap: var(--space-4);
 }
+
+/* ── Phone layout ─────────────────────────────────────────── */
+@media (max-width: 640px) {
+    .page { padding: 20px 14px 40px; }
+    .header { flex-wrap: wrap; gap: 12px; }
+    .title { font-size: 24px; }
+}
