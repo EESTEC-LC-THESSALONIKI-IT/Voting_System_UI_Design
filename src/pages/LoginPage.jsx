@@ -56,6 +56,7 @@ export default function LoginPage() {
                             id="username"
                             name="username"
                             type="text"
+                            autoComplete="username"
                             required
                             value={formData.username}
                             onChange={handleChange}
@@ -70,6 +71,7 @@ export default function LoginPage() {
                             id="password"
                             name="password"
                             type="password"
+                            autoComplete="current-password"
                             required
                             value={formData.password}
                             onChange={handleChange}

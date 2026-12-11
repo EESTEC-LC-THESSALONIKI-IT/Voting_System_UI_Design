@@ -1,4 +1,6 @@
 .page {
+    flex: 1;
+    overflow-y: auto;
     max-width: 900px;
     padding: 34px 32px 60px;
     display: flex;
