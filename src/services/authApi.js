@@ -1,5 +1,11 @@
 import client from './axiosClient'
 
+// The session lives in sessionStorage so it ends when the tab/browser closes:
+// opening the site again always starts at the login page. Drop any token an
+// older build left in localStorage, where it survived browser restarts.
+localStorage.removeItem('token')
+localStorage.removeItem('user')
+
 export const authApi = {
     // Register new user
     register: async (userData) => {
@@ -12,26 +18,26 @@ export const authApi = {
         const response = await client.post('/auth/login', credentials)
         const { token, username, role, userId, loginProperty } = response.data
 
-        localStorage.setItem('token', token)
-        localStorage.setItem('user', JSON.stringify({ username, role, userId, loginProperty }))
+        sessionStorage.setItem('token', token)
+        sessionStorage.setItem('user', JSON.stringify({ username, role, userId, loginProperty }))
 
         return response.data
     },
 
     // Logout
     logout: () => {
-        localStorage.removeItem('token')
-        localStorage.removeItem('user')
+        sessionStorage.removeItem('token')
+        sessionStorage.removeItem('user')
     },
 
-    // Get current user from localStorage
+    // Get current user from sessionStorage
     getCurrentUser: () => {
-        const userStr = localStorage.getItem('user')
+        const userStr = sessionStorage.getItem('user')
         return userStr ? JSON.parse(userStr) : null
     },
 
     // Check if user is authenticated
     isAuthenticated: () => {
-        return !!localStorage.getItem('token')
+        return !!sessionStorage.getItem('token')
     },
 }

@@ -14,7 +14,7 @@ export const getByUsername = async (username) => {
 
 // Export 3
 export const getCurrentProfile = async () => {
-    const user = JSON.parse(localStorage.getItem('user') || '{}')
+    const user = JSON.parse(sessionStorage.getItem('user') || '{}')
     if (user.username) {
         // Notice we just call getByUsername directly now
         return await getByUsername(user.username)

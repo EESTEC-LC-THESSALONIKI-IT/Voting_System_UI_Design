@@ -35,7 +35,7 @@ export function useLiveResults(pollId, enabled = true) {
         const controller = new AbortController()
         abortRef.current = controller
 
-        const token = localStorage.getItem('token')
+        const token = sessionStorage.getItem('token')
         const url   = `http://localhost:8080/api/elections/results/${pollId}/stream`
 
         fetchEventSource(url, {
@@ -51,8 +51,8 @@ export function useLiveResults(pollId, enabled = true) {
                     setError(null)
                 } else if (response.status === 401) {
                     // Token expired — same behaviour as axiosClient
-                    localStorage.removeItem('token')
-                    localStorage.removeItem('user')
+                    sessionStorage.removeItem('token')
+                    sessionStorage.removeItem('user')
                     window.location.href = '/login'
                     throw new Error('Unauthorized')
                 } else {
