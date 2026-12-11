@@ -281,3 +281,26 @@
         width: 100%;
     }
 }
+
+/* "Results for …" bar shown when arriving from the top-bar search */
+.searchNotice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--dim);
+}
+
+.clearBtn {
+    padding: 4px 10px;
+    border: 1px solid var(--line2);
+    background: var(--surf-flat);
+    color: var(--dim);
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.clearBtn:hover {
+    border-color: var(--acc-line-strong);
+    color: var(--hover-ink);
+}

@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import { eventMatches } from '../utils/search'
 import { useEvents, useCreateEvent } from '../hooks/useEvents'
 import styles from './EventPage.module.css'
 
@@ -17,6 +19,8 @@ const EVENT_TYPES = [
 
 export default function EventsPage({ currentUserId }) {
     const { data: events = [], isLoading, isError } = useEvents()
+    const [searchParams, setSearchParams] = useSearchParams()
+    const search = (searchParams.get('search') ?? '').trim()
     const { mutate: createEvent, isPending, isError: createError, error } = useCreateEvent()
 
     const [showForm, setShowForm] = useState(false)
@@ -71,6 +75,11 @@ export default function EventsPage({ currentUserId }) {
 
     if (isLoading) return <div className={styles.state}>Loading events...</div>
     if (isError) return <div className={styles.state}>Failed to load events.</div>
+
+    // Filter set by the top-bar search (?search=…)
+    const shownEvents = search
+        ? events.filter(e => eventMatches(e, search))
+        : events
 
     return (
         <main className={styles.page}>
@@ -198,12 +207,19 @@ export default function EventsPage({ currentUserId }) {
                 </div>
             )}
 
+            {search && (
+                <div className={styles.searchNotice}>
+                    Results for “{search}”
+                    <button className={styles.clearBtn} onClick={() => setSearchParams({})}>Clear ✕</button>
+                </div>
+            )}
+
             {/* Events List */}
             <div className={styles.list}>
-                {events.length === 0 ? (
-                    <p className={styles.state}>No events yet.</p>
+                {shownEvents.length === 0 ? (
+                    <p className={styles.state}>{search ? 'No events match your search.' : 'No events yet.'}</p>
                 ) : (
-                    events.map(event => (
+                    shownEvents.map(event => (
                         <div key={event.id} className={`${styles.card} cornerMarks`}>
                             <div className={styles.cardTop}>
                                 <span className={styles.badge}>{event.type}</span>

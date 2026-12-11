@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom'
 import Icon from '../ui/Icon'
 import styles from './TopBar.module.css'
 import Breadcrumb from '../ui/BreadCrumb'
@@ -6,6 +7,8 @@ import SearchBar from '../ui/SearchBar'
 import IconButton from '../ui/IconButton'
 
 export default function Topbar({ section = 'Dashboard', role = 'captain' }) {
+    const navigate = useNavigate()
+
     return (
         <header className={styles.topbar}>
             <div className={styles.left}>
@@ -14,10 +17,10 @@ export default function Topbar({ section = 'Dashboard', role = 'captain' }) {
             </div>
             <SearchBar placeholder="Search members, events…" />
             <div className={styles.actions}>
-                <IconButton hasNotification>
+                <IconButton title="Notifications">
                     <Icon name="bell" size={15} />
                 </IconButton>
-                <IconButton>
+                <IconButton title="Account settings" onClick={() => navigate('/settings')}>
                     <Icon name="user" size={15} />
                 </IconButton>
             </div>
