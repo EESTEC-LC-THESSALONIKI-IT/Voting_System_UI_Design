@@ -1,4 +1,6 @@
 .topbar {
+    position: relative;
+    z-index: 10;
     flex-shrink: 0;
     min-height: var(--topbar-h);
     display: flex;

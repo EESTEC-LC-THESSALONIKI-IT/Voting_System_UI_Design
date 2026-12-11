@@ -1,4 +1,5 @@
 .search {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 9px;
@@ -30,4 +31,58 @@
 
 .input::placeholder {
     color: var(--faint2);
+}
+
+/* Results dropdown */
+.dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    z-index: 50;
+    max-height: 360px;
+    overflow-y: auto;
+    border: 1px solid var(--line2);
+    background: var(--bg);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .45);
+}
+
+.groupLabel {
+    padding: 10px 13px 4px;
+    font-size: 9px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--faint);
+}
+
+.result {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: 100%;
+    padding: 8px 13px;
+    border: none;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+}
+
+.result.active {
+    background: var(--surf-hover);
+}
+
+.resultLabel {
+    font-size: 12px;
+    color: var(--ink);
+}
+
+.resultSub {
+    font-size: 10px;
+    color: var(--faint);
+}
+
+.empty {
+    padding: 12px 13px;
+    font-size: 12px;
+    color: var(--faint);
 }
