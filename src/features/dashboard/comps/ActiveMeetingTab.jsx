@@ -82,6 +82,12 @@ export default function ActiveMeetingTab() {
     }
 
     const handleCloseRoundAndOpenVoting = async (poll, roundId) => {
+        // Closing is final for this round: nobody can check in to it afterwards,
+        // and only members checked in to the latest round can vote.
+        if (!window.confirm(
+            'Close this round and open voting?\n\nMake sure everyone who will vote is checked in first: '
+            + 'after closing, nobody can check in to this round.'
+        )) return
         setVotingOpening(prev => ({ ...prev, [poll.id]: true }))
         try {
             await closeRoundAndOpenVoting(roundId, user.userId)

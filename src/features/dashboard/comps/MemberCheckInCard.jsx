@@ -32,11 +32,11 @@ export default function MemberCheckInCard({ round }) {
             await checkIn({ roundId: round.id, userId: user.userId })
             setStatus('in')
         } catch (err) {
-            if (err?.response?.status === 409) {
-                setStatus('in')
-            } else {
-                setError('Check-in failed. Try again.')
-            }
+            // 409 = already checked in OR round closed: reload the real state
+            // and show the server's reason instead of assuming "present".
+            await fetchStatus()
+            const msg = typeof err?.response?.data === 'string' ? err.response.data : null
+            setError(msg || 'Check-in failed. Try again.')
         } finally {
             setActionLoading(false)
         }

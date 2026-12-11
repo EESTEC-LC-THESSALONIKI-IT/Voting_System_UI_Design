@@ -236,3 +236,27 @@
     opacity: 0.4;
     cursor: not-allowed;
 }
+
+/* Closed-round state */
+.closedTag {
+    padding: 2px 8px;
+    font-size: 10px;
+    letter-spacing: .08em;
+    color: var(--faint);
+    border: 1px solid var(--line2);
+}
+
+.closedNote {
+    margin-bottom: var(--space-3);
+    font-size: var(--font-sm);
+    color: var(--faint);
+}
+
+.actionError {
+    margin-bottom: var(--space-3);
+    padding: 8px 12px;
+    font-size: var(--font-sm);
+    color: var(--accent-text);
+    border: 1px solid var(--acc-line);
+    background: var(--acc-a);
+}

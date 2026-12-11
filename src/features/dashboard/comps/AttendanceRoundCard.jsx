@@ -3,6 +3,10 @@ import { getRecordsByRound, checkIn, checkOut } from '../../../services/Attendan
 import useAuthStore from '../../../services/authStore'
 import styles from './AttendanceRoundCard.module.css'
 
+// The API returns the reason as a plain-text body (e.g. "This round is not active").
+const serverMessage = (err, fallback) =>
+    typeof err?.response?.data === 'string' && err.response.data ? err.response.data : fallback
+
 export default function AttendanceRoundCard({ round, users, defaultExpanded, onDelete, onClose, closingRound }) {
     const { user } = useAuthStore()
 
@@ -11,6 +15,11 @@ export default function AttendanceRoundCard({ round, users, defaultExpanded, onD
     const [actionLoading, setActionLoading] = useState(null)
     const [loadingRecords, setLoadingRecords] = useState(false)
     const [search, setSearch]             = useState('')
+    const [actionError, setActionError]   = useState(null)
+
+    // Check-in/out only works while the round is open; the server answers 409
+    // otherwise, which used to be reported as "already checked in".
+    const roundOpen = round.isActive
 
     const fetchRecords = async () => {
         setLoadingRecords(true)
@@ -37,28 +46,28 @@ export default function AttendanceRoundCard({ round, users, defaultExpanded, onD
 
     const handleCheckIn = async (targetUserId) => {
         setActionLoading(targetUserId + '_in')
+        setActionError(null)
         try {
             await checkIn({ roundId: round.id, userId: targetUserId, moderatorId: user.userId })
-            await fetchRecords()
         } catch (err) {
-            if (err?.response?.status === 409) {
-                alert('User is already checked in for this round.')
-            } else {
-                console.error('Check-in failed:', err)
-            }
+            console.error('Check-in failed:', err)
+            setActionError(serverMessage(err, 'Check-in failed.'))
         } finally {
+            await fetchRecords()
             setActionLoading(null)
         }
     }
 
     const handleCheckOut = async (targetUserId) => {
         setActionLoading(targetUserId + '_out')
+        setActionError(null)
         try {
             await checkOut({ roundId: round.id, userId: targetUserId, moderatorId: user.userId })
-            await fetchRecords()
         } catch (err) {
             console.error('Check-out failed:', err)
+            setActionError(serverMessage(err, 'Check-out failed.'))
         } finally {
+            await fetchRecords()
             setActionLoading(null)
         }
     }
@@ -83,6 +92,7 @@ export default function AttendanceRoundCard({ round, users, defaultExpanded, onD
                     onClick={() => setExpanded(e => !e)}
                 >
                     <span className={styles.roundLabel}>Round {round.roundNumber}</span>
+                    {!roundOpen && <span className={styles.closedTag}>Closed</span>}
                     <span className={styles.roundMeta}>
                         {checkedInCount} / {users.length} present
                     </span>
@@ -111,6 +121,12 @@ export default function AttendanceRoundCard({ round, users, defaultExpanded, onD
 
             {expanded && (
                 <div className={styles.body}>
+                    {!roundOpen && (
+                        <p className={styles.closedNote}>
+                            This round is closed. To check more members in, open a new round.
+                        </p>
+                    )}
+                    {actionError && <p className={styles.actionError}>{actionError}</p>}
                     <input
                         className={styles.searchBar}
                         type="text"
@@ -164,14 +180,14 @@ export default function AttendanceRoundCard({ round, users, defaultExpanded, onD
                                                     <div className={styles.actions}>
                                                         <button
                                                             className={styles.btnIn}
-                                                            disabled={status !== 'absent' || actionLoading !== null}
+                                                            disabled={!roundOpen || status !== 'absent' || actionLoading !== null}
                                                             onClick={() => handleCheckIn(member.id)}
                                                         >
                                                             {loadingIn ? 'Checking in…' : 'Check In'}
                                                         </button>
                                                         <button
                                                             className={styles.btnOut}
-                                                            disabled={status !== 'in' || actionLoading !== null}
+                                                            disabled={!roundOpen || status !== 'in' || actionLoading !== null}
                                                             onClick={() => handleCheckOut(member.id)}
                                                         >
                                                             {loadingOut ? 'Checking out…' : 'Check Out'}
