@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { usePolls, useCreatePoll, useOpenPollVoting } from '../hooks/usePolls'
-import { useHasVoted, useCastVote, useVoteCount, usePollOptions, useElectionResults, useStartNextRound } from '../hooks/useVoting'
+import { useHasVoted, useCastVote, useVoteCount, usePollOptions, useElectionResults, useStartNextRound, useCloseVoting } from '../hooks/useVoting'
 import useAuthStore from '../services/authStore'
 import { useDismissed } from '../hooks/useDismissed'
 import styles from './PollsPage.module.css'
@@ -33,6 +33,7 @@ function PollCard({ poll, userId, userRole, onDismiss }) {
     const { mutate: castVote, isPending: voting, error: voteError } = useCastVote()
     const { mutate: openVoting, isPending: openingVoting } = useOpenPollVoting()
     const { mutate: startNextRound, isPending: startingNextRound } = useStartNextRound()
+    const { mutate: closeVoting, isPending: closingVoting, error: closeError } = useCloseVoting()
 
     const [expanded, setExpanded] = useState(false)
     const [selectedVoteType, setSelectedVoteType] = useState('FOR')
@@ -41,7 +42,9 @@ function PollCard({ poll, userId, userRole, onDismiss }) {
     const alreadyVoted = hasVoted || _voted
     const isModeratorOrAdmin = userRole === 'MODERATOR' || userRole === 'ADMIN'
     const votingOpen = poll.status === 'VOTING_OPEN'
-    const winnerDeclared = poll.status === 'WINNER_DECLARED'
+    // Closed for good: a winner, or a tie that goes to a new board vote
+    const finalResult = poll.status === 'WINNER_DECLARED' || poll.status === 'TIE_REQUIRES_NEW_BOARD_VOTE'
+    const roundClosed = poll.status === 'REQUIRES_NEXT_ROUND'
     const requiresNextRound = results?.status === 'REQUIRES_NEXT_ROUND'
     const allVotesIn = voteCount != null && poll.electoralBodyCount && voteCount >= poll.electoralBodyCount
     const status = STATUS_STYLES[poll.status] ?? { label: poll.status, className: 'badgeMuted' }
@@ -54,6 +57,13 @@ function PollCard({ poll, userId, userRole, onDismiss }) {
         startNextRound({ pollId: poll.id, candidateIds: nextRoundIds, moderatorId: user.userId }, {
             onSuccess: () => setVoted(false),
         })
+    }
+
+    const handleCloseVoting = () => {
+        if (!window.confirm(
+            'Close voting for this round? The result is recorded and no more votes are accepted.'
+        )) return
+        closeVoting({ pollId: poll.id, moderatorId: user.userId })
     }
 
     const handleVote = () => {
@@ -95,7 +105,7 @@ function PollCard({ poll, userId, userRole, onDismiss }) {
                 <span className={styles.meta}>🗳 {voteCount ?? 0} / {poll.electoralBodyCount ?? '?'} votes</span>
             </div>
 
-            {isModeratorOrAdmin && !votingOpen && !winnerDeclared && (
+            {isModeratorOrAdmin && poll.status === 'PENDING' && (
                 <button
                     className={styles.expandBtn}
                     onClick={() => openVoting({ pollId: poll.id, moderatorId: user.userId })}
@@ -111,8 +121,28 @@ function PollCard({ poll, userId, userRole, onDismiss }) {
                 </button>
             )}
 
+            {isModeratorOrAdmin && votingOpen && (
+                <button
+                    className={styles.expandBtn}
+                    onClick={handleCloseVoting}
+                    disabled={closingVoting}
+                >
+                    {closingVoting ? 'Closing...' : 'Close Voting'}
+                </button>
+            )}
+
+            {closeError && (
+                <p className={styles.notEligible}>
+                    {closeError.response?.data?.message ?? closeError.response?.data ?? closeError.message}
+                </p>
+            )}
+
             {!votingOpen && poll.isActive && !isModeratorOrAdmin && (
-                <p className={styles.notEligible}>⏳ Voting not open yet — attendance in progress.</p>
+                <p className={styles.notEligible}>
+                    {roundClosed
+                        ? '⏳ This round is closed — waiting for the next round.'
+                        : '⏳ Voting not open yet — attendance in progress.'}
+                </p>
             )}
 
             {expanded && votingOpen && !alreadyVoted && (
@@ -143,12 +173,12 @@ function PollCard({ poll, userId, userRole, onDismiss }) {
                 </div>
             )}
 
-            {(alreadyVoted || winnerDeclared || (allVotesIn && requiresNextRound)) && results && (
+            {(alreadyVoted || finalResult || ((allVotesIn || roundClosed) && requiresNextRound)) && results && (
                 <div className={styles.votingPanel}>
-                    {alreadyVoted && !winnerDeclared && !requiresNextRound && (
+                    {alreadyVoted && !finalResult && !requiresNextRound && (
                         <p className={styles.alreadyVoted}>✓ You have voted. Current tally:</p>
                     )}
-                    {requiresNextRound && allVotesIn && (
+                    {requiresNextRound && (allVotesIn || roundClosed) && (
                         <p className={styles.alreadyVoted}>No majority — next round required.</p>
                     )}
                     <div className={styles.results}>
@@ -164,7 +194,7 @@ function PollCard({ poll, userId, userRole, onDismiss }) {
                     {results.winner && (
                         <p className={styles.winner}>Winner: {results.winner}</p>
                     )}
-                    {isModeratorOrAdmin && requiresNextRound && allVotesIn && (
+                    {isModeratorOrAdmin && requiresNextRound && (allVotesIn || roundClosed) && (
                         <button
                             className={styles.expandBtn}
                             onClick={handleStartNextRound}

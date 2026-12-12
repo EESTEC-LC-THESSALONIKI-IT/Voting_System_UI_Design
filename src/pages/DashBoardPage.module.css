@@ -12,15 +12,15 @@
     margin-bottom: 16px;
 }
 
-.bottomGrid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+.sideColumn {
+    display: flex;
+    flex-direction: column;
     gap: 16px;
-    align-items: start;
+    min-width: 0;
 }
 
 /* ── Phone layout ─────────────────────────────────────────── */
 @media (max-width: 640px) {
     .content { padding: 18px 14px 40px; }
-    .mainGrid, .bottomGrid { grid-template-columns: 1fr; }
+    .mainGrid { grid-template-columns: 1fr; }
 }
