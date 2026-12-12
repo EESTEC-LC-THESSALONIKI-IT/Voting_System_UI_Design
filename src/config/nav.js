@@ -45,9 +45,10 @@ export const NAV_ROUTE_MAP = {
 }
 
 // Nav item id for a pathname ('dashboard' when nothing matches).
+// Sub-pages count as their section: '/polls/3/live' -> 'polls'.
 export function navIdForPath(pathname) {
     return Object.entries(NAV_ROUTE_MAP).find(
-        ([, route]) => pathname === route
+        ([, route]) => pathname === route || (route !== '/' && pathname.startsWith(route + '/'))
     )?.[0] ?? 'dashboard'
 }
 

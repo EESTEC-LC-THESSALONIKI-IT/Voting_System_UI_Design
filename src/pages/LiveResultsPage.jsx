@@ -1,7 +1,7 @@
 import { useParams, useNavigate } from 'react-router-dom'
-import { useEffect, useState } from 'react'
 import { useLiveResults } from '../hooks/useLiveResults'
 import { usePolls } from '../hooks/usePolls'
+import { useElectionResults } from '../hooks/useVoting'
 import styles from './LiveResultsPage.module.css'
 
 // --- Helpers ---
@@ -38,7 +38,7 @@ function QuorumBar({ votes, quorum }) {
     )
 }
 
-function CandidateRow({ candidate, totalVotes, rank }) {
+function CandidateRow({ candidate, rank }) {
     const { candidateName, forVotes = 0, againstVotes = 0, blankVotes = 0 } = candidate
     const candidateTotal = forVotes + againstVotes + blankVotes
     const forPct   = pct(forVotes, candidateTotal)
@@ -93,24 +93,35 @@ function rankCandidates(candidates) {
 
 // --- Page ---
 
+// Statuses after the moderator closed the round
+const CLOSED_MESSAGES = {
+    WINNER_DECLARED:             '⚑ Voting has closed — final results',
+    TIE_REQUIRES_NEW_BOARD_VOTE: '⚑ Voting has closed — tie, a new board vote is required',
+    REQUIRES_NEXT_ROUND:         '⚑ Round closed — no majority, a next round is required',
+}
+
 export default function LiveResultsPage() {
-    const { pollId } = useParams()
-    const navigate   = useNavigate()
-    const { data: polls } = usePolls()
+    const params   = useParams()
+    const pollId   = Number(params.pollId)
+    const navigate = useNavigate()
+    const { data: polls, isLoading: pollsLoading } = usePolls()
 
-    // Find poll from cache — no extra request
-    const poll = polls?.find(p => String(p.id) === String(pollId))
+    // Find poll from the polls list (already cached by the Polls page)
+    const poll = polls?.find(p => p.id === pollId)
     const isVotingOpen = poll?.status === 'VOTING_OPEN'
+    const closedMsg = poll ? CLOSED_MESSAGES[poll.status] : null
 
-    const { results, totalVotes, connected, error } = useLiveResults(pollId, isVotingOpen)
-
-    // Auto-disconnect message when voting closes
-    const [closedMsg, setClosedMsg] = useState(false)
-    useEffect(() => {
-        if (poll && !isVotingOpen && poll.status !== undefined) {
-            setClosedMsg(true)
-        }
-    }, [isVotingOpen, poll])
+    // Live stream while voting is open; the stored result otherwise
+    // (and as the first paint before the stream's first event)
+    const live = useLiveResults(pollId, isVotingOpen)
+    const { data: fetched } = useElectionResults(pollId)
+    const results = (isVotingOpen && live.results) || fetched
+    const { connected, error } = live
+    const totalVotes = results?.candidates?.reduce(
+        (sum, c) => sum + (c.forVotes ?? 0) + (c.againstVotes ?? 0) + (c.blankVotes ?? 0),
+        0
+    ) ?? 0
+    const showResults = !!results && (isVotingOpen || !!closedMsg)
 
     const ranked     = rankCandidates(results?.candidates)
     const quorum     = results?.electoralBodyCount ?? poll?.electoralBodyCount ?? 0
@@ -132,24 +143,22 @@ export default function LiveResultsPage() {
                 </div>
                 <div className={styles.connStatus}>
                     <span className={`${styles.connDot} ${connected ? styles.connAlive : styles.connDead}`} />
-                    <span className={styles.connLabel}>{connected ? 'Live' : 'Disconnected'}</span>
+                    <span className={styles.connLabel}>{connected ? 'Live' : isVotingOpen ? 'Disconnected' : 'Closed'}</span>
                 </div>
             </div>
 
             {/* Voting closed banner */}
             {closedMsg && (
-                <div className={styles.closedBanner}>
-                    ⚑ Voting has closed — showing final results
-                </div>
+                <div className={styles.closedBanner}>{closedMsg}</div>
             )}
 
             {/* SSE error */}
-            {error && !closedMsg && (
+            {error && isVotingOpen && (
                 <div className={styles.errorBanner}>{error}</div>
             )}
 
-            {/* No data yet */}
-            {!results && !error && isVotingOpen && (
+            {/* No votes yet */}
+            {isVotingOpen && !results?.candidates?.length && !error && (
                 <div className={styles.waitingState}>
                     <div className={styles.pulse} />
                     <p>Waiting for votes...</p>
@@ -157,13 +166,18 @@ export default function LiveResultsPage() {
             )}
 
             {/* Poll not found or not started */}
-            {!isVotingOpen && !closedMsg && (
+            {!pollsLoading && !poll && (
+                <div className={styles.waitingState}>
+                    <p>Poll not found.</p>
+                </div>
+            )}
+            {poll?.status === 'PENDING' && (
                 <div className={styles.waitingState}>
                     <p>Voting is not open for this poll yet.</p>
                 </div>
             )}
 
-            {results && (
+            {showResults && (
                 <div className={styles.content}>
 
                     {/* Winner banner */}
@@ -188,7 +202,6 @@ export default function LiveResultsPage() {
                             <CandidateRow
                                 key={c.candidateName}
                                 candidate={c}
-                                totalVotes={totalVotes}
                                 rank={c.rank}
                             />
                         ))}

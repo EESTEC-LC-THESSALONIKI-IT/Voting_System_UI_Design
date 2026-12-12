@@ -1,20 +1,30 @@
 import { useEffect, useRef, useState } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
 import { fetchEventSource } from '@microsoft/fetch-event-source'
+import { API_BASE_URL } from '../services/axiosClient'
+
+// An error that must not trigger a reconnect (auth failure, poll not found)
+class FatalSseError extends Error {}
+
+const RETRY_MS = 3000
 
 /**
  * useLiveResults
  *
  * Connects to GET /api/elections/results/{pollId}/stream via SSE.
- * Uses @microsoft/fetch-event-source to support JWT Authorization header.
+ * Uses @microsoft/fetch-event-source to support the JWT Authorization header.
  *
- * Auto-disconnects when:
- *   - component unmounts
- *   - enabled flips to false (poll status left VOTING_OPEN)
+ * - Reconnects when the connection drops or the server ends the stream
+ *   (the server's emitter times out after 30 minutes).
+ * - Stops on 'poll-closed' and refreshes the polls list, so the page can
+ *   switch to the final result.
+ * - Disconnects on unmount or when enabled flips to false.
  *
- * @param {number|string} pollId
- * @param {boolean} enabled  — pass (poll.status === 'VOTING_OPEN')
+ * @param {number} pollId
+ * @param {boolean} enabled  pass (poll.status === 'VOTING_OPEN')
  */
 export function useLiveResults(pollId, enabled = true) {
+    const queryClient = useQueryClient()
     const [results, setResults]     = useState(null)
     const [connected, setConnected] = useState(false)
     const [error, setError]         = useState(null)
@@ -23,20 +33,15 @@ export function useLiveResults(pollId, enabled = true) {
     const abortRef = useRef(null)
 
     useEffect(() => {
-        // Kill any existing connection first
-        if (abortRef.current) {
-            abortRef.current.abort()
-            abortRef.current = null
-            setConnected(false)
-        }
-
+        // The previous connection was already closed by this effect's cleanup
         if (!pollId || !enabled) return
 
         const controller = new AbortController()
         abortRef.current = controller
+        let pollClosed = false
 
         const token = sessionStorage.getItem('token')
-        const url   = `http://localhost:8080/api/elections/results/${pollId}/stream`
+        const url   = `${API_BASE_URL}/elections/results/${pollId}/stream`
 
         fetchEventSource(url, {
             signal: controller.signal,
@@ -45,41 +50,59 @@ export function useLiveResults(pollId, enabled = true) {
                 Accept: 'text/event-stream',
             },
 
-            onopen(response) {
+            async onopen(response) {
                 if (response.ok) {
                     setConnected(true)
                     setError(null)
-                } else if (response.status === 401) {
-                    // Token expired — same behaviour as axiosClient
+                    return
+                }
+                if (response.status === 401) {
+                    // Token expired: same behaviour as axiosClient
                     sessionStorage.removeItem('token')
                     sessionStorage.removeItem('user')
                     window.location.href = '/login'
-                    throw new Error('Unauthorized')
-                } else {
-                    throw new Error(`SSE open failed: ${response.status}`)
                 }
+                throw new FatalSseError(`Live results unavailable (${response.status}).`)
             },
 
             onmessage(event) {
-                // Backend emits: event: result, data: <JSON>
+                // Backend events: 'poll-result' (JSON) and 'poll-closed' (text)
+                if (event.event === 'poll-closed') {
+                    pollClosed = true
+                    setConnected(false)
+                    queryClient.invalidateQueries({ queryKey: ['polls'] })
+                    queryClient.invalidateQueries({ queryKey: ['electionResults', pollId] })
+                    return
+                }
                 if (!event.data) return
                 try {
-                    const data = JSON.parse(event.data)
-                    setResults(data)
+                    setResults(JSON.parse(event.data))
                 } catch {
-                    // heartbeat / non-JSON ping — ignore
+                    // heartbeat / non-JSON ping: ignore
                 }
+            },
+
+            onclose() {
+                setConnected(false)
+                if (pollClosed) return
+                // Server ended the stream while voting is still open: reconnect
+                throw new Error('Live results stream ended.')
             },
 
             onerror(err) {
                 if (controller.signal.aborted) return // intentional close
                 setConnected(false)
-                setError('Live results connection lost.')
-                // Throw to stop auto-retry
-                throw err
+                if (err instanceof FatalSseError) {
+                    setError(err.message)
+                    throw err // stop retrying
+                }
+                setError('Live results connection lost. Reconnecting…')
+                return RETRY_MS
             },
 
             openWhenHidden: true,
+        }).catch(() => {
+            // Stopped for good (fatal error): state is already set above
         })
 
         return () => {
@@ -87,7 +110,7 @@ export function useLiveResults(pollId, enabled = true) {
             abortRef.current = null
             setConnected(false)
         }
-    }, [pollId, enabled])
+    }, [pollId, enabled, queryClient])
 
     const totalVotes = results?.candidates?.reduce(
         (sum, c) => sum + (c.forVotes ?? 0) + (c.againstVotes ?? 0) + (c.blankVotes ?? 0),

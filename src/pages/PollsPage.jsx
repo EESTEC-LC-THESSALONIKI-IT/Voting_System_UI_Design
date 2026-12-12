@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { usePolls, useCreatePoll, useOpenPollVoting } from '../hooks/usePolls'
 import { useHasVoted, useCastVote, useVoteCount, usePollOptions, useElectionResults, useStartNextRound, useCloseVoting } from '../hooks/useVoting'
 import useAuthStore from '../services/authStore'
@@ -26,6 +27,7 @@ const VOTE_OPTIONS = ['FOR', 'AGAINST', 'BLANK']
 // --- Poll Card ---
 function PollCard({ poll, userId, userRole, onDismiss }) {
     const { user } = useAuthStore()
+    const navigate = useNavigate()
     const { data: hasVoted } = useHasVoted(userId, poll.id)
     const { data: voteCount } = useVoteCount(poll.id)
     const { data: options } = usePollOptions(poll.id)
@@ -104,6 +106,12 @@ function PollCard({ poll, userId, userRole, onDismiss }) {
                 <span className={styles.meta}>📅 Meeting #{poll.meetingId}</span>
                 <span className={styles.meta}>🗳 {voteCount ?? 0} / {poll.electoralBodyCount ?? '?'} votes</span>
             </div>
+
+            {poll.status !== 'PENDING' && (
+                <button className={styles.expandBtn} onClick={() => navigate(`/polls/${poll.id}/live`)}>
+                    {votingOpen ? '● Live Results' : 'Results'}
+                </button>
+            )}
 
             {isModeratorOrAdmin && poll.status === 'PENDING' && (
                 <button

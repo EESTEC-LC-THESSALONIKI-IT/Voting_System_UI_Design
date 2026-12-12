@@ -135,16 +135,6 @@ export default function ActiveMeetingTab() {
                 </div>
             </div>
 
-            {activePolls.length === 0 && (
-                <div className={styles.emptyRounds}>
-                    <p>
-                        {isPrivileged
-                            ? 'No active polls. Create one above.'
-                            : 'Wait for a moderator to start a poll.'}
-                    </p>
-                </div>
-            )}
-
             {activePolls.map(poll => {
                 const rounds = roundsByPoll[poll.id] ?? []
                 const activeRound = rounds.find(r => r.isActive)
