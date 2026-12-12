@@ -95,7 +95,7 @@ export async function fetchStats() {
             value:   `${d.avgAttendancePct}%`,
             delta:   '',
             deltaUp: d.avgAttendancePct >= 80,
-            sub:     'Target: 85% by May',
+            sub:     '',
             color:   d.avgAttendancePct >= 80 ? 'g' : 'r',
             icon:    'activity',
         },
@@ -162,34 +162,4 @@ export async function updateUserRole(targetUserId, newRole, adminId) {
     if (!endpoint) throw new Error(`Role ${newRole} can't be set here.`)
     const { data } = await client.patch(endpoint, null, { params: { adminId } })
     return data
-}
-
-// ─── Attendance sessions (dashboard card) ────────────────────────────────────
-
-export async function fetchAttendanceSessions() {
-    const { data: meetings } = await client.get('/general_meetings')
-    // Take the last 5 meetings that have at least one poll with an attendance check
-    const withAttendance = meetings.filter(m => m.polls?.some(p => p.attendanceCheckId))
-    const recent = withAttendance.slice(-5)
-
-    return Promise.all(
-        recent.map(async (meeting) => {
-            const poll = meeting.polls.find(p => p.attendanceCheckId)
-            try {
-                const { data: summary } = await client.get(`/attendance_records/summary/poll/${poll.id}`)
-                const pct = summary.attendanceRate != null
-                    ? Math.round(summary.attendanceRate)
-                    : summary.totalEligible
-                        ? Math.round((summary.checkedIn / summary.totalEligible) * 100)
-                        : null
-                const color = pct == null ? '#6f7377'
-                    : pct >= 80 ? '#ff5b52'
-                    : pct >= 60 ? '#ff8078'
-                    : '#6f7377'
-                return { label: meeting.title ?? `Meeting #${meeting.id}`, pct, color }
-            } catch {
-                return { label: meeting.title ?? `Meeting #${meeting.id}`, pct: null, color: '#6f7377' }
-            }
-        })
-    )
 }

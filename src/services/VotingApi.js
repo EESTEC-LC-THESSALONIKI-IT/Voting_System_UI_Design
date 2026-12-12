@@ -32,3 +32,12 @@ export const startNextRound = async ({ pollId, candidateIds, moderatorId }) => {
     })
     return response.data
 }
+
+// Moderator ends the current round of voting. A final result (winner or tie)
+// closes the poll; "no majority" leaves it waiting for Start Next Round.
+export const closeVoting = async ({ pollId, moderatorId }) => {
+    const response = await client.post(`/elections/close/${pollId}`, null, {
+        params: { moderatorId },
+    })
+    return response.data
+}
