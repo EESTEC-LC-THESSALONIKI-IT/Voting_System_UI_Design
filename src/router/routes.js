@@ -8,5 +8,6 @@ export const ROUTES = {
     ATTENDANCE: '/attendance',
     SETTINGS: '/settings',
     LOGIN: '/login',
-    MEETINGS: '/meetings'
+    MEETINGS: '/meetings',
+    LIVE_RESULTS: '/polls/:pollId/live',
 }

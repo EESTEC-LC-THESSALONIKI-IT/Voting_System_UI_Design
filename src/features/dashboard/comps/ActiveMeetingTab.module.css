@@ -147,14 +147,6 @@
     border-color: var(--accent);
 }
 
-.emptyRounds {
-    padding: var(--space-6);
-    text-align: center;
-    color: var(--faint);
-    font-size: var(--font-sm);
-    border: 1px dashed var(--line-strong);
-}
-
 .rounds {
     display: flex;
     flex-direction: column;

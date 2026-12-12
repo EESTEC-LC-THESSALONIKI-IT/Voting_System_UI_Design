@@ -16,6 +16,7 @@ import ReportsPage from "../pages/ReportsPage.jsx";
 import AttendancePage from "../pages/AttendancePage.jsx";
 import SettingsPage  from "../pages/SettingsPage.jsx";
 import MeetingsPage from "../pages/MeetingsPage.jsx";
+import LiveResultsPage from "../pages/LiveResultsPage.jsx";
 
 // Placeholder για pages που δεν έχουν φτιαχτεί ακόμα
 const Soon = ({ name }) => (
@@ -47,6 +48,7 @@ export default function AppRouter() {
                                     <Route path={ROUTES.DASHBOARD} element={<DashBoardPage />} />
                                     <Route path={ROUTES.EVENTS} element={<EventPage />} />
                                     <Route path={ROUTES.POLLS} element={<PollsPage />} />
+                                    <Route path={ROUTES.LIVE_RESULTS} element={<LiveResultsPage />} />
                                     <Route path={ROUTES.MEMBERS} element={<MembersPage />} />
                                     <Route path={ROUTES.ANNOUNCEMENTS} element={<AnnouncementsPage />} />
                                     <Route path={ROUTES.REPORTS} element={<ReportsPage />} />
